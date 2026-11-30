@@ -5,84 +5,136 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>先取り貯金と家計の仕組み化｜給料日に自動で分ける口座分けの考え方｜家計見直しナビ</title>
 <meta name="description" content="貯金が続かない人向けに、「先取り貯金」の考え方と給料日に自動でお金を分ける仕組み化の方法を解説。口座分けの基本と、年払い費用を月割りで備える方法もまとめました。">
-<script src="https://cdn.tailwindcss.com"></script>
-<style>body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-[#F2F7FD] text-stone-800 antialiased">
-
-<header class="bg-white border-b border-blue-100 sticky top-0 z-40">
-  <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-    <a href="index.html" class="font-bold text-lg text-stone-800">家計見直し<span class="text-blue-600">ナビ</span></a>
-    <nav class="text-sm space-x-4">
-      <a href="index.html#articles" class="text-stone-600 hover:text-blue-700">記事一覧</a>
-      <a href="privacy.html" class="text-stone-600 hover:text-blue-700">運営者情報</a>
-    </nav>
-  </div>
+<body>
+<div class="progress" id="progress"></div>
+<header class="site-head">
+<div class="site-head-in">
+<a href="index.html" class="logo">家計見直し<span class="accent">ナビ</span><small>KAKEI LABO NAVI</small></a>
+<nav class="site-nav">
+<a href="index.html#articles">記事一覧</a>
+<a href="index.html#categories">カテゴリから探す</a>
+<a href="privacy.html">運営者情報</a>
+</nav>
+</div>
 </header>
+<main class="wrap-narrow">
+<nav class="crumbs">
+<a href="index.html">トップ</a><span class="sep">›</span><span>貯金の仕組み</span><span class="sep">›</span><span>先取り貯金と家計の仕組み化</span>
+</nav>
+<span class="kicker">貯金の仕組み</span>
+<h1 class="article-title">先取り貯金と家計の仕組み化｜給料日に自動で分ける口座分けの考え方</h1>
+<p class="lede">貯金が続かない人向けに、「先取り貯金」の考え方と給料日に自動でお金を分ける仕組み化の方法を解説。口座分けの基本と、年払い費用を月割りで備える方法もまとめました。</p>
+<div class="byline">
+<span class="who">家計ラボ編集部</span>
+<span>公開：2026年11月26日</span>
+<span>読了目安：約4分</span>
+</div>
 
-<main class="max-w-3xl mx-auto px-4 py-10">
-  <p class="text-xs font-bold text-blue-700 bg-sky-50 inline-block px-2 py-1 rounded">貯金の仕組み</p>
-  <h1 class="text-2xl sm:text-3xl font-bold mt-3 leading-snug">先取り貯金と家計の仕組み化｜給料日に自動で分ける口座分けの考え方</h1>
-
-  <div class="bg-white rounded-2xl border border-blue-100 p-6 mt-6 space-y-5 leading-relaxed text-[15px]">
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">「残ったら貯金」が続かない理由</h2>
-    <p>「月末に残ったお金を貯金しよう」と思っても、実際にはほとんど残らない、という経験は多くの人にあります。これは意志の問題ではなく、順序の問題です。手元にお金があると、人はある分だけ使いやすいものです。そこで有効なのが、給料が入った時点で先に貯金額を分けてしまう<strong>先取り貯金</strong>です。</p>
-
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">先取り貯金を自動化する方法</h2>
-    <ul class="list-disc pl-6 space-y-1">
-      <li><strong>勤務先の制度を使う</strong>：財形貯蓄や給与天引きの積立制度がある会社では、給料から直接差し引かれるため、最も手間がかかりません</li>
-      <li><strong>銀行の自動振替・自動送金を使う</strong>：給与振込口座から、給料日の翌日などに定額を別口座へ自動で移す設定をします。多くの銀行で、アプリや窓口から設定できます</li>
-      <li><strong>定期預金の自動積立を使う</strong>：毎月決まった日に、普通預金から自動で積み立てるタイプの定期預金もあります</li>
-    </ul>
-    <p>ポイントは「給料日直後」に設定することです。振替日が月末だと、その前に使ってしまう可能性があります。</p>
-
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">口座分けの考え方</h2>
-    <p>口座を役割ごとに分けると、お金の流れが見えやすくなります。基本の形は次の3つです。</p>
-    <ul class="list-disc pl-6 space-y-1">
-      <li><strong>生活費用の口座</strong>：給料の受け取り、家賃や光熱費の引き落とし、日々の支払いに使う口座</li>
-      <li><strong>貯金用の口座</strong>：先取り貯金の移し先。普段は出し入れしない口座にすると、うっかり使うことを防げます</li>
-      <li><strong>特別費用の口座（または封筒管理）</strong>：年払いの費用に備えるための口座。次で説明します</li>
-    </ul>
-    <p>口座を増やしすぎると管理が大変になるため、まずはこの3つの形から始めるのがおすすめです。</p>
-
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">年払い費用は「月割り」で備える</h2>
-    <p>家計を崩しやすいのが、年に1〜2回まとめて来る支出です。代表的なものに、固定資産税、自動車税、自動車保険や火災保険の年払い、車検費用などがあります。これらは「突発的な出費」ではなく、金額と時期があらかじめ分かっている費用です。</p>
-    <ul class="list-disc pl-6 space-y-1">
-      <li>年間の特別費をすべて書き出し、合計を12で割って「月あたりの目安」を出す</li>
-      <li>その金額を、毎月の先取り分とは別に特別費用の口座へ自動で移す</li>
-      <li>支払いの時期が来たら、その口座から支払う</li>
-    </ul>
-    <p>こうしておくと、税金や車検の月でも普段の生活費に影響が出にくくなります。</p>
-
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">金額の目安と、無理のない始め方</h2>
-    <p>先取りの金額は、手取り収入の1〜2割が目安として紹介されることが多いですが、これはあくまで目安です。家賃負担や家族構成によって、無理なく続けられる割合は家庭ごとに異なります。最初は月5,000円や1万円など、小さな金額から始めて、固定費の見直しで浮いた分を少しずつ上乗せしていく方法が現実的です。</p>
-    <p>また、貯金の最初の目標としては、急な病気や失業などに備える「生活防衛資金」を確保することが一般的に大切だと言われています。金額の目安として生活費の数か月分が挙げられることが多いですが、こちらも家庭の状況に合わせて考えてください。</p>
-    <p class="text-sm text-stone-500">※本記事は家計管理の一般的な考え方を紹介するもので、特定の金融商品の購入を推奨するものではありません。積立や運用を伴う商品には元本割れのリスクがあるものもあります。利用の際は、各金融機関の公式案内で条件をご確認ください。</p>
-  </div>
-  <div class="bg-white rounded-2xl border border-stone-200 p-6 mt-6">
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">関連記事</h2>
-    <ul class="mt-4 space-y-2 leading-relaxed">
-      <li><a href="denki.html" class="text-stone-600 font-bold underline">電気・ガス会社の乗り換え手順｜比較のポイントと手続きの流れ</a></li>
-      <li><a href="furusato.html" class="text-stone-600 font-bold underline">ふるさと納税の始め方｜仕組み・限度額の目安・ワンストップ特例と確定申告の違い</a></li>
-      <li><a href="koteihi.html" class="text-stone-600 font-bold underline">固定費見直しチェックリスト｜通信費・保険・サブスク・電気ガスを総点検</a></li>
-      <li><a href="poikatsu.html" class="text-stone-600 font-bold underline">ポイ活の始め方｜ポイントを1〜2種類に絞って、無理なく貯める・使う</a></li>
-    </ul>
-  </div>
-
-
-  <div class="mt-8 text-center">
-    <a href="index.html#articles" class="text-blue-700 font-bold underline">記事一覧に戻る</a>
-  </div>
+<figure class="photo">
+<img src="https://images.pexels.com/photos/5900165/pexels-photo-5900165.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="先取り貯金と家計の仕組み化のイメージ">
+<figcaption>Photo: Kaboompics / Pexels</figcaption>
+</figure>
+<nav class="toc">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#s1">「残ったら貯金」が続かない理由</a></li><li><a href="#s2">先取り貯金を自動化する方法</a></li><li><a href="#s3">口座分けの考え方</a></li><li><a href="#s4">年払い費用は「月割り」で備える</a></li><li><a href="#s5">金額の目安と、無理のない始め方</a></li>
+</ol>
+</nav>
+<div class="prose">
+<section id="s1">
+<h2><span class="no">01</span>「残ったら貯金」が続かない理由</h2>
+<p>「月末に残ったお金を貯金しよう」と思っても、実際にはほとんど残らない、という経験は多くの人にあります。これは意志の問題ではなく、順序の問題です。手元にお金があると、人はある分だけ使いやすいものです。そこで有効なのが、給料が入った時点で先に貯金額を分けてしまう<strong>先取り貯金</strong>です。</p>
+</section><section id="s2">
+<h2><span class="no">02</span>先取り貯金を自動化する方法</h2>
+<ul>
+<li><strong>勤務先の制度を使う</strong>：財形貯蓄や給与天引きの積立制度がある会社では、給料から直接差し引かれるため、最も手間がかかりません</li>
+<li><strong>銀行の自動振替・自動送金を使う</strong>：給与振込口座から、給料日の翌日などに定額を別口座へ自動で移す設定をします。多くの銀行で、アプリや窓口から設定できます</li>
+<li><strong>定期預金の自動積立を使う</strong>：毎月決まった日に、普通預金から自動で積み立てるタイプの定期預金もあります</li>
+</ul>
+<p>ポイントは「給料日直後」に設定することです。振替日が月末だと、その前に使ってしまう可能性があります。</p>
+</section><figure class="photo mid">
+<img src="https://images.pexels.com/photos/11933549/pexels-photo-11933549.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="先取り貯金と家計の仕組み化のイメージ">
+<figcaption>Photo: Ann Hannes / Pexels</figcaption>
+</figure><section id="s3">
+<h2><span class="no">03</span>口座分けの考え方</h2>
+<p>口座を役割ごとに分けると、お金の流れが見えやすくなります。基本の形は次の3つです。</p>
+<ul>
+<li><strong>生活費用の口座</strong>：給料の受け取り、家賃や光熱費の引き落とし、日々の支払いに使う口座</li>
+<li><strong>貯金用の口座</strong>：先取り貯金の移し先。普段は出し入れしない口座にすると、うっかり使うことを防げます</li>
+<li><strong>特別費用の口座（または封筒管理）</strong>：年払いの費用に備えるための口座。次で説明します</li>
+</ul>
+<p>口座を増やしすぎると管理が大変になるため、まずはこの3つの形から始めるのがおすすめです。</p>
+</section><div class="memo">
+<p class="memo-label">編集部のメモ</p>
+<p>契約まわりの条件は、申し込む時期で変わることがあります。記事の情報は公開時点のものとして、申込前の公式ページでの最終確認をお願いしています。</p>
+<p class="sign">─ 家計ラボ編集部</p>
+</div><section id="s4">
+<h2><span class="no">04</span>年払い費用は「月割り」で備える</h2>
+<p>家計を崩しやすいのが、年に1〜2回まとめて来る支出です。代表的なものに、固定資産税、自動車税、自動車保険や火災保険の年払い、車検費用などがあります。これらは「突発的な出費」ではなく、金額と時期があらかじめ分かっている費用です。</p>
+<ul>
+<li>年間の特別費をすべて書き出し、合計を12で割って「月あたりの目安」を出す</li>
+<li>その金額を、毎月の先取り分とは別に特別費用の口座へ自動で移す</li>
+<li>支払いの時期が来たら、その口座から支払う</li>
+</ul>
+<p>こうしておくと、税金や車検の月でも普段の生活費に影響が出にくくなります。</p>
+</section><section id="s5">
+<h2><span class="no">05</span>金額の目安と、無理のない始め方</h2>
+<p>先取りの金額は、手取り収入の1〜2割が目安として紹介されることが多いですが、これはあくまで目安です。家賃負担や家族構成によって、無理なく続けられる割合は家庭ごとに異なります。最初は月5,000円や1万円など、小さな金額から始めて、固定費の見直しで浮いた分を少しずつ上乗せしていく方法が現実的です。</p>
+<p>また、貯金の最初の目標としては、急な病気や失業などに備える「生活防衛資金」を確保することが一般的に大切だと言われています。金額の目安として生活費の数か月分が挙げられることが多いですが、こちらも家庭の状況に合わせて考えてください。</p>
+<p>※本記事は家計管理の一般的な考え方を紹介するもので、特定の金融商品の購入を推奨するものではありません。積立や運用を伴う商品には元本割れのリスクがあるものもあります。利用の際は、各金融機関の公式案内で条件をご確認ください。</p>
+</section>
+</div>
+<div class="author-box">
+<div class="author-mark">家</div>
+<div>
+<h3>家計ラボ編集部</h3>
+<p>固定費の見直しや貯金の仕組みづくりをテーマに記事を編集しています。料金や条件は各社の公式情報をもとに記載し、キャンペーンなどで変わりやすい内容はその旨を明記しています。</p>
+</div>
+</div>
+<nav class="prevnext">
+<a href="poikatsu.html"><span class="dir">← 前の記事</span><span class="ttl">ポイ活の始め方｜ポイントを1〜2種類に絞って、無理なく貯める・使う</span></a>
+<a href="denki.html" class="next"><span class="dir">次の記事 →</span><span class="ttl">電気・ガス会社の乗り換え手順｜比較のポイントと手続きの流れ</span></a>
+</nav>
+<div class="related">
+<div class="related-head"><h2>関連記事</h2></div>
+<ul>
+<li><a href="denki.html">電気・ガス会社の乗り換え手順｜比較のポイントと手続きの流れ<span class="arr">→</span></a></li><li><a href="furusato.html">ふるさと納税の始め方｜仕組み・限度額の目安・ワンストップ特例と確定申告の違い<span class="arr">→</span></a></li><li><a href="koteihi.html">固定費見直しチェックリスト｜通信費・保険・サブスク・電気ガスを総点検<span class="arr">→</span></a></li><li><a href="poikatsu.html">ポイ活の始め方｜ポイントを1〜2種類に絞って、無理なく貯める・使う<span class="arr">→</span></a></li>
+</ul>
+</div>
 </main>
-
-<footer class="bg-white border-t border-blue-100">
-  <div class="max-w-4xl mx-auto px-4 py-6 text-center text-xs text-stone-500 space-y-2">
-    <p>本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。</p>
-    <p>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
-    <p><a href="privacy.html" class="underline">プライバシーポリシー・運営者情報</a></p>
-    <p>© 家計ラボ編集部</p>
-  </div>
+<footer class="site-foot">
+<div class="foot-in">
+<p class="foot-logo">家計見直し<span class="accent">ナビ</span></p>
+<nav class="foot-nav">
+<a href="index.html">トップ</a>
+<a href="index.html#articles">記事一覧</a>
+<a href="privacy.html">プライバシーポリシー・運営者情報</a>
+</nav>
+<p class="foot-note">本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。<br>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
+<p class="foot-note" style="margin-top:.6rem;">© 家計ラボ編集部</p>
+</div>
 </footer>
-
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('ul.check li').forEach(function(li){
+    var box=li.querySelector('input[type="checkbox"]');
+    if(!box)return;
+    box.addEventListener('change',function(){li.classList.toggle('done',box.checked);});
+    li.addEventListener('click',function(e){if(e.target!==box && e.target.tagName!=='A'){box.checked=!box.checked;li.classList.toggle('done',box.checked);}});
+  });
+})();
+</script>
 </body>
 </html>

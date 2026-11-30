@@ -5,110 +5,162 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>固定費見直しチェックリスト｜通信費・保険・サブスク・電気ガスを総点検｜家計見直しナビ</title>
 <meta name="description" content="固定費の見直し手順をチェックリスト形式で解説。スマホ・通信費、保険、サブスクリプション、電気・ガスなど、項目ごとの点検ポイントと進め方をまとめました。">
-<script src="https://cdn.tailwindcss.com"></script>
-<style>body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-[#F2F7FD] text-stone-800 antialiased">
-
-<header class="bg-white border-b border-blue-100 sticky top-0 z-40">
-  <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-    <a href="index.html" class="font-bold text-lg text-stone-800">家計見直し<span class="text-blue-600">ナビ</span></a>
-    <nav class="text-sm space-x-4">
-      <a href="index.html#articles" class="text-stone-600 hover:text-blue-700">記事一覧</a>
-      <a href="privacy.html" class="text-stone-600 hover:text-blue-700">運営者情報</a>
-    </nav>
-  </div>
+<body>
+<div class="progress" id="progress"></div>
+<header class="site-head">
+<div class="site-head-in">
+<a href="index.html" class="logo">家計見直し<span class="accent">ナビ</span><small>KAKEI LABO NAVI</small></a>
+<nav class="site-nav">
+<a href="index.html#articles">記事一覧</a>
+<a href="index.html#categories">カテゴリから探す</a>
+<a href="privacy.html">運営者情報</a>
+</nav>
+</div>
 </header>
-
-<main class="max-w-3xl mx-auto px-4 py-10">
-  <p class="text-xs font-bold text-blue-700 bg-sky-50 inline-block px-2 py-1 rounded">固定費</p>
-  <h1 class="text-2xl sm:text-3xl font-bold mt-3 leading-snug">固定費見直しチェックリスト｜通信費・保険・サブスク・電気ガスを総点検</h1>
-
-  <div class="bg-white rounded-2xl border border-blue-100 p-6 mt-6 space-y-5 leading-relaxed text-[15px]">
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">なぜ固定費から見直すのか</h2>
-    <p>固定費は、毎月自動的に出ていく支出のことです。食費のような変動費と違い、<strong>一度見直せば、その効果が毎月ずっと続きます</strong>。たとえば月3,000円の固定費を削減できれば、年間では3万6,000円の差になります。日々の我慢が要らないのも、固定費見直しの大きな利点です。</p>
-
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">進め方：まず「見える化」から</h2>
-    <ul class="list-disc pl-6 space-y-1">
-      <li>銀行口座の引き落とし明細と、クレジットカードの利用明細を3か月分用意する</li>
-      <li>定期的に支払っているものをすべて書き出し、月額に換算して一覧にする（年払いのものは12で割る）</li>
-      <li>金額の大きいもの、契約内容を把握していないものから順に点検する</li>
-    </ul>
-
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">チェックリスト：通信費</h2>
-    <ul class="list-disc pl-6 space-y-1">
-      <li>スマホのデータ使用量と、今のプランの容量が合っているか（毎月の使用量は設定画面やキャリアのアプリで確認できます）</li>
-      <li>使っていないオプション（留守番電話、セキュリティ、動画サービスなどの抱き合わせ）に加入したままになっていないか</li>
-      <li>家族全員分の回線をまとめて見直したか（家族割やセット割の適用漏れはないか）</li>
-      <li>自宅のネット回線は、速度と料金のバランスが合っているか。スマホとのセット割が使える回線か</li>
-    </ul>
-    <p>乗り換えを検討する場合は、解約金や端末代金の残債、キャンペーンの適用条件を事前に確認してください。</p>
-
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">チェックリスト：保険</h2>
-    <ul class="list-disc pl-6 space-y-1">
-      <li>加入している保険をすべて一覧にしたか（生命保険、医療保険、がん保険、自動車保険、火災保険など）</li>
-      <li>保障内容が重複していないか（例：医療保険とがん保険の入院保障の重なり）</li>
-      <li>今の家族構成や収入に対して、保障が過剰・不足になっていないか</li>
-      <li>自動車保険や火災保険は、更新時に他社の見積もりと比較したか</li>
-    </ul>
-    <p>保険は「安ければよい」というものではありません。必要な保障まで削ってしまうと、いざというときに困ります。解約や減額は、保障内容を理解したうえで慎重に判断し、不安な場合はファイナンシャルプランナーなどの専門家への相談も検討してください。</p>
-
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">チェックリスト：サブスクリプション</h2>
-    <ul class="list-disc pl-6 space-y-1">
-      <li>動画・音楽配信、アプリの課金、オンラインサービスなど、契約中のサブスクをすべて書き出したか</li>
-      <li>直近1か月で実際に使っていないサービスはないか</li>
-      <li>無料トライアルから自動で有料に切り替わったままのものはないか</li>
-      <li>家族で重複契約していないか（ファミリープランにまとめられないか）</li>
-    </ul>
-    <p>1件あたりは数百円〜数千円でも、合計すると月1万円を超えているケースは珍しくありません。使っていないものは解約し、必要なものだけ残すのが基本です。</p>
-
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">チェックリスト：電気・ガス、その他の固定費</h2>
-    <ul class="list-disc pl-6 space-y-1">
-      <li>電気・ガスの料金プランは、今の使用量に合っているか（乗り換えの手順は別記事で解説しています）</li>
-      <li>銀行の手数料や、使っていない口座・カードの年会費を払っていないか</li>
-      <li>習い事やジムなど、通えていない月額サービスはないか</li>
-      <li>住宅ローンや自動車ローンは、契約時の条件のままになっていないか（借り換えは手数料も含めた総額で比較することが大切です）</li>
-    </ul>
-
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">見直しを続けるコツ</h2>
-    <p>固定費の総点検は、年に1回、時期を決めて行うのがおすすめです。契約は少しずつ増えていくものなので、定期的な棚卸しで「契約したまま忘れている支出」を防げます。見直した結果（月いくら減ったか）を記録しておくと、家計管理のモチベーションにもなります。</p>
-    <p class="text-sm text-stone-500">※料金や割引の内容は事業者や時期によって変わります。契約・解約の前には、各社の公式案内で最新の条件をご確認ください。</p>
-    <p style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDO+EAHM2+1QFI+356XJ6" rel="nofollow">最低利用期間も違約金もないお得なインターネット回線は「DTI 光」</a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGUDO+EAHM2+1QFI+356XJ6" alt=""></p>
-    <div style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDO+EAHM2+1QFI+35A59T" rel="nofollow"><img border="0" width="300" height="250" alt="" src="https://www24.a8.net/svt/bgt?aid=261126348024&wid=004&eno=01&mid=s00000008091019027000&mc=1"></a><img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGUDO+EAHM2+1QFI+35A59T" alt=""></div>
-    <p style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDO+EVX7U+4SHG+5YJRM" rel="nofollow">複雑な条件なし！契約期間しばりなし光回線【おてがる光】</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGUDO+EVX7U+4SHG+5YJRM" alt=""></p>
-    <div style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDO+EVX7U+4SHG+5ZMCH" rel="nofollow"><img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261126348025&wid=004&eno=01&mid=s00000022354001006000&mc=1"></a><img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGUDO+EVX7U+4SHG+5ZMCH" alt=""></div>
-    <p style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDS+8UIZQI+5XZ2+5YJRM" rel="nofollow">最短即日開通！1GB単位で選べる縛りなし格安SIM【グリーンプラン（X-mobile）】</a><img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGUDS+8UIZQI+5XZ2+5YJRM" alt=""></p>
-    <div style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDS+8UIZQI+5XZ2+5ZU29" rel="nofollow"><img border="0" width="300" height="250" alt="" src="https://www24.a8.net/svt/bgt?aid=261126352535&wid=004&eno=01&mid=s00000027731001007000&mc=1"></a><img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGUDS+8UIZQI+5XZ2+5ZU29" alt=""></div>
-    <p style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDZ+G3AUP6+4NAI+60H7M" rel="nofollow">水素水ウォーターサーバーのアクアバンク【正規代理店】</a>
-<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGUDZ+G3AUP6+4NAI+60H7M" alt=""></p>
-    <div style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDZ+G3AUP6+4NAI+5ZEMP" rel="nofollow">
-<img border="0" width="300" height="250" alt="" src="https://www24.a8.net/svt/bgt?aid=261126359973&wid=004&eno=01&mid=s00000021681001005000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BGUDZ+G3AUP6+4NAI+5ZEMP" alt=""></div>
-  </div>
-  <div class="bg-white rounded-2xl border border-stone-200 p-6 mt-6">
-    <h2 class="font-bold text-lg border-l-4 border-blue-600 pl-3">関連記事</h2>
-    <ul class="mt-4 space-y-2 leading-relaxed">
-      <li><a href="poikatsu.html" class="text-stone-600 font-bold underline">ポイ活の始め方｜ポイントを1〜2種類に絞って、無理なく貯める・使う</a></li>
-      <li><a href="tsumitate.html" class="text-stone-600 font-bold underline">先取り貯金と家計の仕組み化｜給料日に自動で分ける口座分けの考え方</a></li>
-      <li><a href="denki.html" class="text-stone-600 font-bold underline">電気・ガス会社の乗り換え手順｜比較のポイントと手続きの流れ</a></li>
-      <li><a href="furusato.html" class="text-stone-600 font-bold underline">ふるさと納税の始め方｜仕組み・限度額の目安・ワンストップ特例と確定申告の違い</a></li>
-    </ul>
-  </div>
-
-
-  <div class="mt-8 text-center">
-    <a href="index.html#articles" class="text-blue-700 font-bold underline">記事一覧に戻る</a>
-  </div>
+<main class="wrap-narrow">
+<nav class="crumbs">
+<a href="index.html">トップ</a><span class="sep">›</span><span>家計見直し</span><span class="sep">›</span><span>固定費見直しチェックリスト</span>
+</nav>
+<span class="kicker">家計見直し</span>
+<h1 class="article-title">固定費見直しチェックリスト｜通信費・保険・サブスク・電気ガスを総点検</h1>
+<p class="lede">固定費の見直し手順をチェックリスト形式で解説。スマホ・通信費、保険、サブスクリプション、電気・ガスなど、項目ごとの点検ポイントと進め方をまとめました。</p>
+<div class="byline">
+<span class="who">家計ラボ編集部</span>
+<span>公開：2026年11月26日</span>
+<span>読了目安：約6分</span>
+</div>
+<p class="pr-note">※この記事にはアフィリエイト広告（PR）が含まれます。</p>
+<figure class="photo">
+<img src="https://images.pexels.com/photos/5900160/pexels-photo-5900160.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="固定費見直しチェックリストのイメージ">
+<figcaption>Photo: Kaboompics / Pexels</figcaption>
+</figure>
+<nav class="toc">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#s1">01なぜ固定費から見直すのか</a></li><li><a href="#s2">02進め方：まず「見える化」から</a></li><li><a href="#s3">03チェックリスト：通信費</a></li><li><a href="#s4">04チェックリスト：保険</a></li><li><a href="#s5">05チェックリスト：サブスクリプション</a></li><li><a href="#s6">06チェックリスト：電気・ガス、その他の固定費</a></li><li><a href="#s7">07見直しを続けるコツ</a></li>
+</ol>
+</nav>
+<div class="prose">
+<section id="s1">
+<h2><span class="no">01</span>01なぜ固定費から見直すのか</h2>
+<p>固定費は、毎月自動的に出ていく支出のことです。食費のような変動費と違い、<strong>一度見直せば、その効果が毎月ずっと続きます</strong>。たとえば月3,000円の固定費を削減できれば、年間では3万6,000円の差になります。日々の我慢が要らないのも、固定費見直しの大きな利点です。</p>
+</section><section id="s2">
+<h2><span class="no">02</span>02進め方：まず「見える化」から</h2>
+<ul>
+<li>銀行口座の引き落とし明細と、クレジットカードの利用明細を3か月分用意する</li>
+<li>定期的に支払っているものをすべて書き出し、月額に換算して一覧にする（年払いのものは12で割る）</li>
+<li>金額の大きいもの、契約内容を把握していないものから順に点検する</li>
+</ul>
+</section><figure class="photo mid">
+<img src="https://images.pexels.com/photos/5900185/pexels-photo-5900185.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="固定費見直しチェックリストのイメージ">
+<figcaption>Photo: Kaboompics / Pexels</figcaption>
+</figure><section id="s3">
+<h2><span class="no">03</span>03チェックリスト：通信費</h2>
+<ul class="check">
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>スマホのデータ使用量と、今のプランの容量が合っているか（毎月の使用量は設定画面やキャリアのアプリで確認できます）</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>使っていないオプション（留守番電話、セキュリティ、動画サービスなどの抱き合わせ）に加入したままになっていないか</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>家族全員分の回線をまとめて見直したか（家族割やセット割の適用漏れはないか）</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>自宅のネット回線は、速度と料金のバランスが合っているか。スマホとのセット割が使える回線か</span></span></li>
+</ul>
+<p>乗り換えを検討する場合は、解約金や端末代金の残債、キャンペーンの適用条件を事前に確認してください。</p>
+</section><div class="memo">
+<p class="memo-label">編集部のメモ</p>
+<p>「固定費見直しチェックリスト」の比較では、料金の安さだけでなく、解約条件やサポートなど「あとから効いてくる項目」も並べて書くようにしています。</p>
+<p class="sign">─ 家計ラボ編集部</p>
+</div><section id="s4">
+<h2><span class="no">04</span>04チェックリスト：保険</h2>
+<ul class="check">
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>加入している保険をすべて一覧にしたか（生命保険、医療保険、がん保険、自動車保険、火災保険など）</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>保障内容が重複していないか（例：医療保険とがん保険の入院保障の重なり）</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>今の家族構成や収入に対して、保障が過剰・不足になっていないか</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>自動車保険や火災保険は、更新時に他社の見積もりと比較したか</span></span></li>
+</ul>
+<p>保険は「安ければよい」というものではありません。必要な保障まで削ってしまうと、いざというときに困ります。解約や減額は、保障内容を理解したうえで慎重に判断し、不安な場合はファイナンシャルプランナーなどの専門家への相談も検討してください。</p>
+</section><section id="s5">
+<h2><span class="no">05</span>05チェックリスト：サブスクリプション</h2>
+<ul class="check">
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>動画・音楽配信、アプリの課金、オンラインサービスなど、契約中のサブスクをすべて書き出したか</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>直近1か月で実際に使っていないサービスはないか</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>無料トライアルから自動で有料に切り替わったままのものはないか</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>家族で重複契約していないか（ファミリープランにまとめられないか）</span></span></li>
+</ul>
+<p>1件あたりは数百円〜数千円でも、合計すると月1万円を超えているケースは珍しくありません。使っていないものは解約し、必要なものだけ残すのが基本です。</p>
+</section><section id="s6">
+<h2><span class="no">06</span>06チェックリスト：電気・ガス、その他の固定費</h2>
+<ul class="check">
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>電気・ガスの料金プランは、今の使用量に合っているか（乗り換えの手順は別記事で解説しています）</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>銀行の手数料や、使っていない口座・カードの年会費を払っていないか</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>習い事やジムなど、通えていない月額サービスはないか</span></span></li>
+<li><input type="checkbox"><span class="tx"><input type="checkbox"/><span>住宅ローンや自動車ローンは、契約時の条件のままになっていないか（借り換えは手数料も含めた総額で比較することが大切です）</span></span></li>
+</ul>
+</section><section id="s7">
+<h2><span class="no">07</span>07見直しを続けるコツ</h2>
+<p>固定費の総点検は、年に1回、時期を決めて行うのがおすすめです。契約は少しずつ増えていくものなので、定期的な棚卸しで「契約したまま忘れている支出」を防げます。見直した結果（月いくら減ったか）を記録しておくと、家計管理のモチベーションにもなります。</p>
+<p>※料金や割引の内容は事業者や時期によって変わります。契約・解約の前には、各社の公式案内で最新の条件をご確認ください。</p>
+<p style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDO+EAHM2+1QFI+356XJ6" rel="nofollow">最低利用期間も違約金もないお得なインターネット回線は「DTI 光」</a><img alt="" border="0" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGUDO+EAHM2+1QFI+356XJ6" width="1"/></p>
+<div style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDO+EAHM2+1QFI+35A59T" rel="nofollow"><img alt="" border="0" height="250" src="https://www24.a8.net/svt/bgt?aid=261126348024&wid=004&eno=01&mid=s00000008091019027000&mc=1" width="300"/></a><img alt="" border="0" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGUDO+EAHM2+1QFI+35A59T" width="1"/></div>
+<p style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDO+EVX7U+4SHG+5YJRM" rel="nofollow">複雑な条件なし！契約期間しばりなし光回線【おてがる光】</a><img alt="" border="0" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGUDO+EVX7U+4SHG+5YJRM" width="1"/></p>
+<div style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDO+EVX7U+4SHG+5ZMCH" rel="nofollow"><img alt="" border="0" height="250" src="https://www21.a8.net/svt/bgt?aid=261126348025&wid=004&eno=01&mid=s00000022354001006000&mc=1" width="300"/></a><img alt="" border="0" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGUDO+EVX7U+4SHG+5ZMCH" width="1"/></div>
+<p style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDS+8UIZQI+5XZ2+5YJRM" rel="nofollow">最短即日開通！1GB単位で選べる縛りなし格安SIM【グリーンプラン（X-mobile）】</a><img alt="" border="0" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGUDS+8UIZQI+5XZ2+5YJRM" width="1"/></p>
+<div style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDS+8UIZQI+5XZ2+5ZU29" rel="nofollow"><img alt="" border="0" height="250" src="https://www24.a8.net/svt/bgt?aid=261126352535&wid=004&eno=01&mid=s00000027731001007000&mc=1" width="300"/></a><img alt="" border="0" height="1" src="https://www14.a8.net/0.gif?a8mat=4BGUDS+8UIZQI+5XZ2+5ZU29" width="1"/></div>
+<p style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDZ+G3AUP6+4NAI+60H7M" rel="nofollow">水素水ウォーターサーバーのアクアバンク【正規代理店】</a>
+<img alt="" border="0" height="1" src="https://www17.a8.net/0.gif?a8mat=4BGUDZ+G3AUP6+4NAI+60H7M" width="1"/></p>
+<div style="text-align:center;margin:16px 0;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDZ+G3AUP6+4NAI+5ZEMP" rel="nofollow">
+<img alt="" border="0" height="250" src="https://www24.a8.net/svt/bgt?aid=261126359973&wid=004&eno=01&mid=s00000021681001005000&mc=1" width="300"/></a>
+<img alt="" border="0" height="1" src="https://www18.a8.net/0.gif?a8mat=4BGUDZ+G3AUP6+4NAI+5ZEMP" width="1"/></div>
+</section>
+</div>
+<div class="author-box">
+<div class="author-mark">家</div>
+<div>
+<h3>家計ラボ編集部</h3>
+<p>固定費の見直しや貯金の仕組みづくりをテーマに記事を編集しています。料金や条件は各社の公式情報をもとに記載し、キャンペーンなどで変わりやすい内容はその旨を明記しています。</p>
+</div>
+</div>
+<nav class="prevnext">
+<a href="onetop.html"><span class="dir">← 前の記事</span><span class="ttl">ワンストップ特例と確定申告の違い｜ふるさと納税の手続きを徹底比較</span></a>
+<a href="poikatsu.html" class="next"><span class="dir">次の記事 →</span><span class="ttl">ポイ活の始め方｜ポイントを1〜2種類に絞って、無理なく貯める・使う</span></a>
+</nav>
+<div class="related">
+<div class="related-head"><h2>関連記事</h2></div>
+<ul>
+<li><a href="poikatsu.html">ポイ活の始め方｜ポイントを1〜2種類に絞って、無理なく貯める・使う<span class="arr">→</span></a></li><li><a href="tsumitate.html">先取り貯金と家計の仕組み化｜給料日に自動で分ける口座分けの考え方<span class="arr">→</span></a></li><li><a href="denki.html">電気・ガス会社の乗り換え手順｜比較のポイントと手続きの流れ<span class="arr">→</span></a></li><li><a href="furusato.html">ふるさと納税の始め方｜仕組み・限度額の目安・ワンストップ特例と確定申告の違い<span class="arr">→</span></a></li>
+</ul>
+</div>
 </main>
-
-<footer class="bg-white border-t border-blue-100">
-  <div class="max-w-4xl mx-auto px-4 py-6 text-center text-xs text-stone-500 space-y-2">
-    <p>本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。</p>
-    <p>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
-    <p><a href="privacy.html" class="underline">プライバシーポリシー・運営者情報</a></p>
-    <p>© 家計ラボ編集部</p>
-  </div>
+<footer class="site-foot">
+<div class="foot-in">
+<p class="foot-logo">家計見直し<span class="accent">ナビ</span></p>
+<nav class="foot-nav">
+<a href="index.html">トップ</a>
+<a href="index.html#articles">記事一覧</a>
+<a href="privacy.html">プライバシーポリシー・運営者情報</a>
+</nav>
+<p class="foot-note">本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。<br>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
+<p class="foot-note" style="margin-top:.6rem;">© 家計ラボ編集部</p>
+</div>
 </footer>
-
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('ul.check li').forEach(function(li){
+    var box=li.querySelector('input[type="checkbox"]');
+    if(!box)return;
+    box.addEventListener('change',function(){li.classList.toggle('done',box.checked);});
+    li.addEventListener('click',function(e){if(e.target!==box && e.target.tagName!=='A'){box.checked=!box.checked;li.classList.toggle('done',box.checked);}});
+  });
+})();
+</script>
 </body>
 </html>
