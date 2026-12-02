@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>固定費の棚卸しシミュレーター｜家計見直しナビ</title>
+<meta name="description" content="毎月の固定費を項目ごとに入れるだけで、年間換算の総額と、見直し優先度・削減見込み額の目安を表示する無料シミュレーターです。入力した金額はブラウザ内だけで処理され、送信・保存はされません。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F9FC;
+  --paper-deep:#E9EEF4;
+  --ink:#232A33;
+  --ink-soft:#57534A;
+  --ink-faint:#8A8578;
+  --red:#1F4E79;
+  --red-deep:#173C5E;
+  --line:#C9D4E0;
+  --line-dark:#232A33;
+  --card:#FFFFFF;
+  --gold:#A8742A;
+  --green:#4F7D4A;
+  --accent-red:#B0483A;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--red);color:#fff;}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem;}
+
+/* ---------- ヘッダー ---------- */
+.site-head{border-bottom:2px solid var(--line-dark);background:var(--paper);}
+.site-head-in{max-width:46rem;margin:0 auto;padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.logo{font-weight:900;font-size:1.15rem;letter-spacing:.04em;text-decoration:none;color:var(--ink);white-space:nowrap;}
+.logo .accent{color:var(--red);}
+.logo small{display:block;font-weight:500;font-size:.6rem;letter-spacing:.28em;color:var(--ink-faint);margin-top:.1rem;}
+.head-link{font-size:.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;border-bottom:2px solid transparent;}
+.head-link:hover{color:var(--red);border-bottom-color:var(--red);}
+
+/* ---------- ヒーロー ---------- */
+.hero{padding:2.2rem 0 1.2rem;text-align:center;}
+.hero .kicker{font-size:.72rem;letter-spacing:.3em;color:var(--red);font-weight:700;}
+.hero h1{font-weight:900;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.35;letter-spacing:.03em;margin:.7rem 0 .8rem;}
+.hero p{color:var(--ink-soft);font-size:.95rem;max-width:34rem;margin:0 auto;}
+
+/* ---------- 入力カード ---------- */
+.tool-card{
+  background:var(--card);
+  border:1.5px solid var(--line-dark);
+  border-radius:14px;
+  padding:1.6rem 1.4rem;
+  margin:1.6rem 0 1rem;
+  box-shadow:0 4px 0 var(--paper-deep);
+}
+.tool-card h2{font-size:1rem;font-weight:900;margin-bottom:.4rem;}
+.tool-card .lead-note{font-size:.85rem;color:var(--ink-soft);margin-bottom:1.1rem;}
+.fee-row{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.55rem 0;border-bottom:1px dashed var(--line);
+}
+.fee-row:last-of-type{border-bottom:none;}
+.fee-row label{font-weight:700;font-size:.93rem;flex:1;}
+.fee-row label .sub{display:block;font-weight:500;font-size:.76rem;color:var(--ink-faint);}
+.fee-input{display:flex;align-items:center;gap:.35rem;}
+.fee-input input{
+  width:8.5rem;text-align:right;
+  font-family:var(--sans);font-size:1.05rem;color:var(--ink);
+  border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:#fff;
+}
+.fee-input input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red);}
+.fee-input .yen{font-size:.85rem;color:var(--ink-soft);font-weight:600;}
+.btn{
+  font-family:var(--sans);font-weight:700;font-size:1rem;cursor:pointer;
+  background:var(--red);color:#fff;border:none;border-radius:10px;padding:.65rem 1.6rem;
+  transition:background .15s;width:100%;margin-top:1.2rem;
+}
+.btn:hover{background:var(--red-deep);}
+.btn-sub{
+  background:#fff;color:var(--ink-soft);border:1.5px solid var(--line);
+  font-size:.88rem;padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-weight:600;font-family:var(--sans);
+}
+.btn-sub:hover{border-color:var(--red);color:var(--red-deep);}
+.privacy-note{margin-top:1rem;font-size:.8rem;color:var(--ink-faint);background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:.55rem .8rem;}
+
+/* ---------- 結果 ---------- */
+.result-head{display:none;margin:2rem 0 .4rem;}
+.result-head h2{font-size:1.35rem;font-weight:900;letter-spacing:.03em;}
+.total-box{
+  display:none;margin-top:1.2rem;background:var(--card);border:1.5px solid var(--line-dark);
+  border-radius:14px;padding:1.3rem 1.4rem;box-shadow:0 4px 0 var(--paper-deep);
+}
+.total-box .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.35rem 0;flex-wrap:wrap;}
+.total-box .row .k{font-weight:700;font-size:.95rem;}
+.total-box .row .v{font-weight:900;font-size:1.5rem;}
+.total-box .row .v small{font-size:.85rem;font-weight:700;color:var(--ink-soft);}
+.total-box .row.save .v{color:var(--accent-red);}
+.total-box .note{font-size:.82rem;color:var(--ink-faint);margin-top:.5rem;}
+.rank-grid{margin-top:1.2rem;display:flex;flex-direction:column;gap:1rem;}
+.item{
+  background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gray,#8A8578);
+  border-radius:10px;padding:1.1rem 1.2rem;
+}
+.item.rank-1{border-left-color:var(--accent-red);}
+.item.rank-2{border-left-color:var(--gold);}
+.item.rank-3{border-left-color:var(--green);}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:.12rem .6rem;border-radius:999px;background:var(--paper-deep);color:var(--ink-soft);}
+.item h3{font-size:1.08rem;font-weight:900;margin:.45rem 0 .2rem;}
+.item .big{font-weight:700;font-size:1.05rem;}
+.item .big .num{font-size:1.5rem;color:var(--red-deep);font-weight:900;}
+.item .formula{font-size:.86rem;color:var(--ink-soft);margin-top:.15rem;}
+.item .note{font-size:.88rem;color:var(--ink-soft);margin-top:.45rem;}
+.table-wrap{display:none;margin-top:1.6rem;}
+.table-wrap h3{font-size:1.05rem;font-weight:900;margin-bottom:.6rem;}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.9rem;}
+th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:right;}
+th:first-child,td:first-child{text-align:left;}
+thead th{background:var(--paper-deep);font-weight:700;}
+tbody tr:last-child td{border-bottom:none;}
+.bar-cell{min-width:7rem;}
+.bar{height:.55rem;background:var(--paper-deep);border-radius:999px;overflow:hidden;}
+.bar i{display:block;height:100%;background:var(--red);}
+.result-actions{display:none;margin:.8rem 0 0;}
+
+/* ---------- 関連リンク・注意書き・フッター ---------- */
+.related{margin:2.2rem 0 0;}
+.related h2{font-size:1.1rem;font-weight:900;margin-bottom:.6rem;}
+.related ul{list-style:none;}
+.related li{border-bottom:1px solid var(--line);}
+.related a{display:block;padding:.65rem .2rem;text-decoration:none;font-weight:600;font-size:.95rem;}
+.related a:hover{color:var(--red);}
+.related .arr{color:var(--red);margin-left:.4rem;}
+.disclaimer{
+  margin:2.2rem 0;background:var(--paper-deep);border-radius:10px;padding:1.1rem 1.2rem;
+  font-size:.84rem;color:var(--ink-soft);
+}
+.disclaimer h2{font-size:.95rem;color:var(--ink);margin-bottom:.4rem;}
+.disclaimer ul{padding-left:1.2rem;}
+.site-foot{border-top:1px solid var(--line);margin-top:2.6rem;padding:1.4rem 0 2.2rem;text-align:center;font-size:.82rem;color:var(--ink-faint);}
+.site-foot a{color:var(--ink-soft);font-weight:600;text-decoration:none;}
+.site-foot a:hover{color:var(--red);}
+
+@media (max-width:560px){
+  .tool-card{padding:1.3rem 1rem;}
+  .fee-row{flex-direction:column;align-items:flex-start;gap:.3rem;}
+  .fee-input input{width:10rem;}
+  .item{padding:1rem;}
+  .bar-cell{display:none;}
+}
+@media print{
+  .tool-card,.result-actions,.site-head,.hero p{display:none;}
+  body{background:#fff;}
+  .item,.total-box{break-inside:avoid;border:1px solid #ccc;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="logo" href="../../">家計見直し<span class="accent">ナビ</span><small>FREE TOOL</small></a>
+    <a class="head-link" href="../../">記事一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">FREE TOOL</p>
+    <h1>固定費の棚卸し<br>シミュレーター</h1>
+    <p>毎月自動で出ていく固定費を項目ごとに入れるだけで、年間でいくら払っているかと、どこから見直すと効くか（優先度と削減見込み額の目安）を表示します。</p>
+  </section>
+
+  <section class="tool-card" aria-label="入力フォーム">
+    <h2>毎月の固定費を入力してください</h2>
+    <p class="lead-note">分からない項目は0円のままで構いません。通帳やカード明細を見ながら入れると正確になります。</p>
+    <div class="fee-row">
+      <label for="fee-juukyo">住居費<span class="sub">家賃・住宅ローンなど</span></label>
+      <div class="fee-input"><input type="number" id="fee-juukyo" data-key="juukyo" min="0" step="100" value="0" inputmode="numeric"><span class="yen">円／月</span></div>
+    </div>
+    <div class="fee-row">
+      <label for="fee-tsushin">通信費<span class="sub">スマホ・インターネット回線</span></label>
+      <div class="fee-input"><input type="number" id="fee-tsushin" data-key="tsushin" min="0" step="100" value="0" inputmode="numeric"><span class="yen">円／月</span></div>
+    </div>
+    <div class="fee-row">
+      <label for="fee-hoken">保険料<span class="sub">生命・医療・自動車・火災保険など</span></label>
+      <div class="fee-input"><input type="number" id="fee-hoken" data-key="hoken" min="0" step="100" value="0" inputmode="numeric"><span class="yen">円／月</span></div>
+    </div>
+    <div class="fee-row">
+      <label for="fee-denki">電気・ガス<span class="sub">月平均の目安で入力</span></label>
+      <div class="fee-input"><input type="number" id="fee-denki" data-key="denki" min="0" step="100" value="0" inputmode="numeric"><span class="yen">円／月</span></div>
+    </div>
+    <div class="fee-row">
+      <label for="fee-suidou">水道<span class="sub">2か月に1回の請求は、1か月分に直して入力</span></label>
+      <div class="fee-input"><input type="number" id="fee-suidou" data-key="suidou" min="0" step="100" value="0" inputmode="numeric"><span class="yen">円／月</span></div>
+    </div>
+    <div class="fee-row">
+      <label for="fee-subsc">サブスクリプション<span class="sub">動画・音楽配信、アプリ課金など</span></label>
+      <div class="fee-input"><input type="number" id="fee-subsc" data-key="subsc" min="0" step="100" value="0" inputmode="numeric"><span class="yen">円／月</span></div>
+    </div>
+    <div class="fee-row">
+      <label for="fee-kuruma">車関連の固定費<span class="sub">車のローン・駐車場代など（ガソリン代は除く）</span></label>
+      <div class="fee-input"><input type="number" id="fee-kuruma" data-key="kuruma" min="0" step="100" value="0" inputmode="numeric"><span class="yen">円／月</span></div>
+    </div>
+    <div class="fee-row">
+      <label for="fee-sonota">その他の固定費<span class="sub">習い事、ジム、新聞など上記以外の定期支払い</span></label>
+      <div class="fee-input"><input type="number" id="fee-sonota" data-key="sonota" min="0" step="100" value="0" inputmode="numeric"><span class="yen">円／月</span></div>
+    </div>
+    <button type="button" class="btn" id="calc">年間換算と見直し優先度を表示</button>
+    <p class="privacy-note">入力した金額は、お使いのブラウザの中だけで計算に使われます。サーバーへの送信や保存は一切行いません。</p>
+  </section>
+
+  <section aria-live="polite">
+    <div class="result-head" id="result-head">
+      <h2>棚卸しの結果</h2>
+    </div>
+    <div class="total-box" id="total-box"></div>
+    <div class="rank-grid" id="rank-grid"></div>
+    <div class="table-wrap" id="table-wrap">
+      <h3>項目別の年間換算</h3>
+      <div id="table-box"></div>
+    </div>
+    <div class="result-actions" id="result-actions">
+      <button type="button" class="btn-sub" id="print-btn">この結果を印刷する</button>
+    </div>
+  </section>
+
+  <nav class="related">
+    <h2>見直しの進め方はこちら</h2>
+    <ul>
+      <li><a href="../../koteihi.html">固定費見直しチェックリスト｜通信費・保険・サブスク・電気ガスを総点検<span class="arr">→</span></a></li>
+      <li><a href="../../denki.html">電気・ガス会社の乗り換え手順｜比較のポイントと手続きの流れ<span class="arr">→</span></a></li>
+      <li><a href="../../hoken.html">保険の見直し方｜加入中の保険の点検ポイントと無料相談の使い方<span class="arr">→</span></a></li>
+      <li><a href="../../tsumitate.html">先取り貯金と家計の仕組み化｜給料日に自動で分ける口座分けの考え方<span class="arr">→</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="disclaimer">
+    <h2>ご利用にあたって</h2>
+    <ul>
+      <li>「削減見込み額」は、項目ごとの一般的な見直し余地をもとにした目安であり、実際の削減額を保証するものではありません。契約内容や使用状況によって変わります。</li>
+      <li>保険は「安ければよい」というものではありません。必要な保障まで削らないよう、内容を理解したうえで慎重に判断してください。</li>
+      <li>住居費や車のローンなど、大きな契約の見直しは、解約条件や違約金も含めて確認してから進めてください。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p><a href="../../">家計見直しナビ</a> の無料ツールです</p>
+  <p>固定費の見直し手順はサイト内の記事をご覧ください。</p>
+</footer>
+
+<script>
+'use strict';
+/* ================================================================
+   固定費の定義と「見直し余地」の目安
+   rate = 年間金額に対する削減見込みの目安率（編集部の一般的な目安）
+   ================================================================ */
+var ITEMS = [
+  { key: 'juukyo', name: '住居費', rate: 0.05,
+    hint: '家賃交渉や住み替えは大きな判断になります。まずは更新時期と条件の確認から。金額が大きい分、数％でも年間では効きます。' },
+  { key: 'tsushin', name: '通信費', rate: 0.30,
+    hint: '格安SIMへの乗り換えや、使い方に合ったプランへの変更で下がりやすい項目です。大手キャリアのままなら、まずプランの棚卸しを。' },
+  { key: 'hoken', name: '保険料', rate: 0.20,
+    hint: '保障の重複や、更新時の他社比較で見直せることが多い項目です。必要な保障は削らず、重なりから点検してください。' },
+  { key: 'denki', name: '電気・ガス', rate: 0.10,
+    hint: '電力・ガス会社の乗り換えやプラン変更で下がることがあります。使用量の把握から始めるのが近道です。' },
+  { key: 'suidou', name: '水道', rate: 0,
+    hint: '水道は乗り換えができないため、見直し優先度は低めです。節水シャワーヘッドなど、使い方側の工夫が中心になります。' },
+  { key: 'subsc', name: 'サブスクリプション', rate: 0.50,
+    hint: '使っていない契約の解約がそのまま削減になります。まずは契約中の一覧を書き出すことから。重複している同種サービスも要チェックです。' },
+  { key: 'kuruma', name: '車関連の固定費', rate: 0.15,
+    hint: '自動車保険の見直しや駐車場の比較で下がることがあります。ローンの借り換えは総支払額で判断してください。' },
+  { key: 'sonota', name: 'その他の固定費', rate: 0.10,
+    hint: '習い事やジムなどは「今の自分に必要か」で判断を。休会制度が使える場合もあります。' }
+];
+function clampAmount(v) {
+  v = parseInt(v, 10);
+  if (isNaN(v) || v < 0) v = 0;
+  if (v > 10000000) v = 10000000;
+  return v;
+}
+function calcKoteihi(amounts) {
+  var rows = [];
+  var totalMonthly = 0;
+  var totalSaving = 0;
+  for (var i = 0; i < ITEMS.length; i++) {
+    var it = ITEMS[i];
+    var monthly = clampAmount(amounts[it.key]);
+    var annual = monthly * 12;
+    var saving = Math.round(annual * it.rate);
+    totalMonthly += monthly;
+    totalSaving += saving;
+    rows.push({
+      key: it.key, name: it.name, rate: it.rate, hint: it.hint,
+      monthly: monthly, annual: annual, saving: saving
+    });
+  }
+  var ranking = rows.filter(function (r) { return r.monthly > 0 && r.saving > 0; })
+    .sort(function (a, b) { return b.saving - a.saving; });
+  return {
+    rows: rows,
+    totalMonthly: totalMonthly,
+    totalAnnual: totalMonthly * 12,
+    totalSaving: totalSaving,
+    ranking: ranking
+  };
+}
+function fmtYen(n) {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function renderTotal(res) {
+  return '<div class="row"><span class="k">固定費の合計（月額）</span><span class="v">' + fmtYen(res.totalMonthly) + '<small> 円</small></span></div>'
+    + '<div class="row"><span class="k">固定費の合計（年間換算）</span><span class="v">' + fmtYen(res.totalAnnual) + '<small> 円</small></span></div>'
+    + '<div class="row save"><span class="k">見直しで見込める削減額（年間の目安）</span><span class="v">約 ' + fmtYen(res.totalSaving) + '<small> 円</small></span></div>'
+    + '<p class="note">削減見込み額は、項目ごとの一般的な見直し余地をもとにした目安です。すべてを達成できる保証はありませんが、「年間で見るとこれだけの金額が動く」という把握に使ってください。</p>';
+}
+function renderRanking(res) {
+  var html = '';
+  var top = res.ranking.slice(0, 3);
+  for (var i = 0; i < top.length; i++) {
+    var r = top[i];
+    html += '<article class="item rank-' + (i + 1) + '">'
+      + '<div class="item-head"><span class="chip">見直し優先度 ' + (i + 1) + ' 位</span></div>'
+      + '<h3>' + r.name + '</h3>'
+      + '<p class="big">削減見込み <span class="num">約' + fmtYen(r.saving) + '</span> 円／年</p>'
+      + '<p class="formula">月額 ' + fmtYen(r.monthly) + '円 × 12か月 ＝ 年間 ' + fmtYen(r.annual) + '円（見直し余地の目安 ' + Math.round(r.rate * 100) + '％で計算）</p>'
+      + '<p class="note">' + r.hint + '</p>'
+      + '</article>';
+  }
+  if (top.length === 0) {
+    html = '<article class="item"><h3>金額が入力されていません</h3><p class="note">固定費の金額を入力すると、年間換算と見直し優先度が表示されます。</p></article>';
+  }
+  return html;
+}
+function renderTable(res) {
+  var max = 0;
+  res.rows.forEach(function (r) { if (r.annual > max) max = r.annual; });
+  var html = '<table><thead><tr><th>項目</th><th>月額</th><th>年間換算</th><th class="bar-cell">割合</th></tr></thead><tbody>';
+  res.rows.forEach(function (r) {
+    var pct = max > 0 ? Math.round(r.annual / max * 100) : 0;
+    html += '<tr><td>' + r.name + '</td><td>' + fmtYen(r.monthly) + '円</td><td>' + fmtYen(r.annual) + '円</td>'
+      + '<td class="bar-cell"><div class="bar"><i style="width:' + pct + '%"></i></div></td></tr>';
+  });
+  html += '</tbody></table>';
+  return html;
+}
+
+/* ================================================================
+   画面初期化（ブラウザ環境でのみ実行）
+   ================================================================ */
+if (typeof window !== 'undefined' && typeof document !== 'undefined' && document.getElementById) {
+  document.addEventListener('DOMContentLoaded', function () {
+    var head = document.getElementById('result-head');
+    var totalBox = document.getElementById('total-box');
+    var rankGrid = document.getElementById('rank-grid');
+    var tableWrap = document.getElementById('table-wrap');
+    var tableBox = document.getElementById('table-box');
+    var actions = document.getElementById('result-actions');
+
+    function calc() {
+      var amounts = {};
+      var inputs = document.querySelectorAll('input[data-key]');
+      inputs.forEach(function (inp) { amounts[inp.getAttribute('data-key')] = inp.value; });
+      var res = calcKoteihi(amounts);
+      totalBox.innerHTML = renderTotal(res);
+      rankGrid.innerHTML = renderRanking(res);
+      tableBox.innerHTML = renderTable(res);
+      head.style.display = 'block';
+      totalBox.style.display = 'block';
+      tableWrap.style.display = 'block';
+      actions.style.display = 'block';
+      head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.getElementById('calc').addEventListener('click', calc);
+    document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+  });
+}
+</script>
+</body>
+</html>
