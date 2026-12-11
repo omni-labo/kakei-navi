@@ -41,8 +41,8 @@ a{color:var(--accent)}footer{color:var(--sub);font-size:.82rem;padding:20px 0 40
 <label>給与年収（額面・円）<span class="hint"> ボーナス込みの見込み額</span></label>
 <input id="income" type="number" inputmode="numeric" placeholder="例：6000000" value="6000000">
 <div class="row">
-<div><label>配偶者控除の対象</label>
-<select id="spouse"><option value="0">なし（独身・共働き等）</option><option value="1">あり</option></select></div>
+<div><label>配偶者控除・配偶者特別控除</label>
+<select id="spouse" onchange="document.getElementById('spouseIncomeWrap').style.display=this.value==='2'?'':'none'"><option value="0">なし（独身・共働き等）</option><option value="1">配偶者控除あり（配偶者の合計所得62万円以下）</option><option value="2">配偶者特別控除（配偶者の合計所得62万円超〜133万円）</option></select></div>
 <div><label>社会保険料等（年間・円）<span class="hint"> 空欄なら年収の約14.5%で概算</span></label>
 <input id="social" type="number" inputmode="numeric" placeholder="例：900000"></div>
 </div>
@@ -52,6 +52,8 @@ a{color:var(--accent)}footer{color:var(--sub);font-size:.82rem;padding:20px 0 40
 <div><label>特定扶養親族（人）<span class="hint"> 19歳以上23歳未満</span></label>
 <input id="sdep" type="number" inputmode="numeric" value="0" min="0"></div>
 </div>
+<div id="spouseIncomeWrap" style="display:none"><label>配偶者の合計所得金額（円）<span class="hint"> 給与のみなら給与収入−給与所得控除。収入そのものではありません</span></label>
+<input id="spouseIncome" type="number" inputmode="numeric" placeholder="例：1000000"></div>
 <label>その他の所得控除（円）<span class="hint"> iDeCo・生命保険料控除・医療費控除などの合計。なければ0</span></label>
 <input id="other" type="number" inputmode="numeric" value="0">
 </div>
@@ -76,17 +78,17 @@ a{color:var(--accent)}footer{color:var(--sub);font-size:.82rem;padding:20px 0 40
 <div class="card"><h2 style="font-size:1.1rem;margin-top:0">計算式と前提</h2>
 <p>上限額 ＝ <b>住民税所得割額 × 20% ÷（90% − 所得税率 × 1.021）＋ 2,000円</b></p>
 <p style="font-size:.9rem">これは、住民税の特例控除額［（寄附額−2,000円）×（90%−所得税率×1.021）］が、その上限である「住民税所得割額の20%」にちょうど届く寄附額を求めた式です。1.021は復興特別所得税（所得税率×2.1%）の加算分です。</p>
-<div class="warn"><b>概算です。</b>「年収から概算」では、2026年分（令和8年分）の給与所得控除・基礎控除の引き上げを反映し、住民税は所得割10%・基礎控除43万円・配偶者控除33万円・扶養控除33万円（特定扶養45万円）・調整控除約2,500円として試算しています。住宅ローン控除・医療費控除・iDeCo・副業収入・年の途中の収入変動などで実際の上限は変わります。寄附前に、源泉徴収票・住民税決定通知書をもとに余裕を持った金額（目安の9割程度まで）に抑えることをおすすめします。正確な額はお住まいの市区町村・税務署にご確認ください。</div>
+<div class="warn"><b>概算です。</b>「年収から概算」では、2026年分（令和8年分）の給与所得控除・基礎控除の引き上げを反映し、住民税は所得割10%・基礎控除43万円・配偶者控除33万円・配偶者特別控除（配偶者の合計所得金額に応じた表）・扶養控除33万円（特定扶養45万円）として試算し、調整控除は人的控除額の差（基礎5万円・配偶者等・扶養5万円／特定扶養18万円）と課税所得から正規の計算式で求めています。医療費控除・iDeCo等は「その他の所得控除」に入力してください。副業収入・年の途中の収入変動などで実際の上限は変わります。寄附前に、源泉徴収票・住民税決定通知書をもとに余裕を持った金額（目安の9割程度まで）に抑えることをおすすめします。正確な額はお住まいの市区町村・税務署にご確認ください。</div>
+<div class="warn" style="margin-top:10px"><b>住宅ローン控除（住宅借入金等特別控除）を受けている方は注意してください（本ツールは未反映です）。</b>確定申告でふるさと納税の寄附金控除を受けると課税所得が減って所得税額も減るため、住宅ローン控除を所得税から引ききれず、翌年度の住民税へ回る分が増えることがあります。住民税で控除できる額には上限（原則、所得税の課税総所得金額等の5%・最高9万7,500円。入居時期等により7%・最高13万6,500円の場合あり）があり、上限を超えた分は切り捨てられます。その場合、ふるさと納税の自己負担が実質2,000円を超えることがあります。ワンストップ特例を使うと所得税の計算に影響せず全額が住民税から控除されるため、この目減りは避けやすい一方、住民税の所得割額が少ないと住宅ローン控除の住民税分と合わせて引ききれない場合があります。なお、住宅ローン控除の<b>1年目は確定申告が必要でワンストップ特例は使えません</b>。2年目以降でも医療費控除などで確定申告をするとワンストップ特例の申請は無効になるため、ふるさと納税分も確定申告に含めてください。住宅ローン控除がある方は、上限額いっぱいまで寄附せず、余裕を持たせることをおすすめします。</div>
 <h3 style="font-size:1rem">出典（2026年12月11日確認）</h3>
 <ul style="font-size:.88rem;padding-left:1.2em">
-<li><a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html" rel="noopener">総務省ふるさと納税ポータルサイト「税金の控除について」</a>（控除額の計算式）</li>
-<li><a href="https://www.city.nerima.tokyo.jp/kurashi/zei/jyuminzei/zeigakukojo/kifukinzeigakukojo.html" rel="noopener">練馬区「寄附金税額控除～ふるさと納税の仕組みなど～」</a>（上限額の計算式）</li>
-<li><a href="https://www.town.miyashiro.lg.jp/faq/faq_detail.php?frmId=163" rel="noopener">宮代町「ふるさと納税の上限額を知りたい」</a>（控除の内訳・税率別換算）</li>
-<li><a href="https://business.ntt-west.co.jp/bizclip/articles/bcl00064-121.html" rel="noopener">Biz Clip「令和8年分の年末調整で注意すべきポイント」</a>（2026年分の基礎控除・給与所得控除の引き上げ）</li>
-<li><a href="https://tax-mirai.or.jp/blog/furusato-onestop-kigen/" rel="noopener">税理士法人みらい「ふるさと納税は年内の寄附が今年分」</a>（12/31・ワンストップ特例1/10の期限）</li>
+<li><a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html" rel="noopener">総務省ふるさと納税ポータルサイト「税金の控除について」</a>（控除額・特例控除の上限の計算式）</li>
+<li><a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/procedure.html" rel="noopener">総務省「ふるさと納税の流れ」</a>（ワンストップ特例と確定申告の違い）</li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1195.htm" rel="noopener">国税庁 No.1195「配偶者特別控除」</a>（2026年分の控除額表）</li>
+<li><a href="https://www.pref.gunma.jp/site/tax/5414.html" rel="noopener">群馬県「個人住民税の住宅ローン控除について」</a>（住民税で控除できる上限額）</li>
 </ul>
 </div>
-<footer>LifeDB｜制度・手続き・お金の締切と計算のデータベース。本ページは情報提供を目的とした概算ツールであり、税務相談ではありません。最終確認日：2026年12月11日</footer>
+<footer>LifeDB｜制度・手続き・お金の締切と計算のデータベース。本ページは情報提供を目的とした概算ツールであり、税務相談ではありません。最終確認日：2026年12月11日（住宅ローン控除の注意書き・配偶者特別控除・調整控除の計算を同日に改訂）</footer>
 </div>
 <script>
 let mode='a';
@@ -111,6 +113,18 @@ function basicIncomeTax(total){ // 令和8・9年分（簡略化）
 function taxRate(t){const b=[[1950000,.05],[3300000,.10],[6950000,.20],[9000000,.23],[18000000,.33],[40000000,.40],[Infinity,.45]];
  for(const[lim,r]of b)if(t<=lim)return r;return .45;}
 function limitFrom(levy,rate){return levy*0.20/(0.90-rate*1.021)+2000;}
+function spouseAmounts(mode,totalIncome,spouseIncome){ // 2026年分。戻り値[所得税,住民税]
+ if(mode===0||totalIncome>10000000)return[0,0];
+ const tier=totalIncome<=9000000?0:(totalIncome<=9500000?1:2);
+ if(mode===1)return[[380000,260000,130000][tier],[330000,220000,110000][tier]];
+ const bands=[[950000,[380000,260000,130000],[330000,220000,110000]],[1000000,[360000,240000,120000],[330000,220000,110000]],[1050000,[310000,210000,110000],[310000,210000,110000]],[1100000,[260000,180000,90000],[260000,180000,90000]],[1150000,[210000,140000,70000],[210000,140000,70000]],[1200000,[160000,110000,60000],[160000,110000,60000]],[1250000,[110000,80000,40000],[110000,80000,40000]],[1300000,[60000,40000,20000],[60000,40000,20000]],[1330000,[30000,20000,10000],[30000,20000,10000]]];
+ if(spouseIncome<=620000||spouseIncome>1330000)return[0,0];
+ for(const[lim,it,rt]of bands)if(spouseIncome<=lim)return[it[tier],rt[tier]];
+ return[0,0];}
+function adjustment(taxable,diff,totalIncome){ // 住民税の調整控除
+ if(totalIncome>25000000||taxable<=0)return 0;
+ if(taxable<=2000000)return Math.min(diff,taxable)*0.05;
+ return Math.max(2500,(diff-(taxable-2000000))*0.05);}
 function calc(){
  let levy,rate,rows=[];
  if(mode==='b'){
@@ -127,17 +141,23 @@ function calc(){
    let social=+document.getElementById('social').value||0;
    const socialEst=social<=0; if(socialEst)social=Math.round(inc*0.145);
    const salaryIncome=Math.max(0,inc-salaryDeduction(inc));
+   const spouseIncome=+document.getElementById('spouseIncome').value||0;
+   if(spouse===2&&(spouseIncome<=620000||spouseIncome>1330000)){alert('配偶者特別控除は、配偶者の合計所得金額が62万円超133万円以下の場合が対象です。62万円以下なら「配偶者控除あり」、133万円超なら「なし」を選んでください。');return;}
+   const[spIT,spRT]=spouseAmounts(spouse,salaryIncome,spouseIncome);
    const itTaxable=Math.max(0,salaryIncome-social-other-basicIncomeTax(salaryIncome)
-     -(spouse?380000:0)-dep*380000-sdep*630000);
+     -spIT-dep*380000-sdep*630000);
    rate=taxRate(itTaxable);
    const rtTaxable=Math.max(0,salaryIncome-social-other-430000
-     -(spouse?330000:0)-dep*330000-sdep*450000);
-   levy=Math.max(0,rtTaxable*0.10-2500);
+     -spRT-dep*330000-sdep*450000);
+   const diff=50000+(spIT-spRT)+dep*50000+sdep*180000;
+   const adj=Math.min(rtTaxable*0.10,adjustment(rtTaxable,diff,salaryIncome));
+   levy=Math.max(0,rtTaxable*0.10-adj);
    rows=[['給与所得（年収−給与所得控除）',Math.round(salaryIncome).toLocaleString('ja-JP')+' 円'],
      ['社会保険料等'+(socialEst?'（年収の約14.5%で概算）':''),social.toLocaleString('ja-JP')+' 円'],
      ['所得税の課税所得（概算）',Math.round(itTaxable).toLocaleString('ja-JP')+' 円'],
      ['所得税の限界税率（概算）',(rate*100)+'%'],
-     ['住民税所得割額（概算）',Math.round(levy).toLocaleString('ja-JP')+' 円']];
+     ['調整控除（概算）',Math.round(adj).toLocaleString('ja-JP')+' 円'],
+     ['住民税所得割額（概算・調整控除後）',Math.round(levy).toLocaleString('ja-JP')+' 円']];
    if(levy<=0){alert('住民税の所得割額が0以下になる条件のため、上限額はほぼ2,000円以下です。入力条件をご確認ください。');return;}
  }
  const limit=limitFrom(levy,rate);
