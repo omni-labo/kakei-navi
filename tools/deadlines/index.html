@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年12月の制度・手続き締切DB｜LifeDB</title>
+<meta name="description" content="ふるさと納税12月31日、ワンストップ特例1月10日、年末調整、確定申告など、2026年12月分＋年明け関連の締切を出典・確認日付きで一覧化。">
+<style>
+:root{--ink:#1a2b3c;--sub:#5a6b7a;--line:#dbe4ec;--accent:#0b6e4f;--bg:#f6f8fa}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.4rem;line-height:1.4}
+.pr{font-size:.75rem;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:4px 8px;display:inline-block;background:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:14px 0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+th,td{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-size:.8rem}.date{white-space:nowrap;font-weight:700}
+.cat{display:inline-block;background:#e6f2ec;color:var(--accent);border-radius:999px;padding:1px 9px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.check{color:#b45309;font-weight:700;font-size:.78rem}
+.ad{border:1px dashed #b9c6d2;border-radius:10px;padding:22px;text-align:center;color:var(--sub);font-size:.85rem;background:#fff;margin:14px 0}
+a{color:var(--accent)}footer{color:var(--sub);font-size:.82rem;padding:16px 0 40px}
+@media(max-width:560px){table{min-width:0}thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}td{display:block;border:0;padding:2px 0}}
+</style></head><body><div class="wrap">
+<header style="padding-top:16px">
+<h1>2026年12月の制度・手続き締切DB（第1版）</h1>
+<p>12月分の締切と、年明けに続く関連期限を、出典URLと確認日付きでまとめました。期限は原則であり、自治体・勤務先・金融機関により扱いが異なる場合があります。</p>
+<p><a href="../furusato/">→ ふるさと納税シミュレーターで上限額を計算する</a></p></header>
+<div class="card"><table><thead><tr><th>期限</th><th>区分</th><th>手続き</th><th>出典（確認日）</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<footer>LifeDB｜最終確認日：2026年12月11日。データ本体は deadlines.json（同じ内容を機械可読形式で保持）。更新履歴：2026年12月11日 第1版公開。</footer>
+</div>
+<script>
+// deadlines.json と同一データを埋め込み（file:// でも単体で表示できるようにするため）
+const ITEMS=[
+["2026-12-31（木）","ふるさと納税","2026年分のふるさと納税 寄附・支払い完了","2026年分の控除対象は12月31日までに支出した寄附。決済方法・寄附先により受付扱いが異なるため年末案内を確認。","https://tax-mirai.or.jp/blog/furusato-onestop-kigen/","税理士法人みらい",""],
+["2026-12-31（木）","税金","医療費控除・セルフメディケーション税制の対象期間終了","対象は2026年1月1日〜12月31日に支払った医療費。家族分合算可。領収書・明細を年末に整理。","https://atarundesu-magazine.com/atamaga_shimekiri","アタマガ",""],
+["2026-12-31（木）","投資","NISA 2026年分の年間投資枠の区切り","使い残しは繰り越せない。年内枠は受渡日が年内のもの。商品・証券会社ごとに買付締切が早まる。","https://note.com/shin33shin/n/n9838d1952598","note（菅原 慎）",""],
+["2026-12-31（木）","投資","iDeCo 2026年12月分の掛金（所得控除の区切り）","12月分までが2026年分の所得控除対象。12月分から拠出限度額引き上げ。変更手続き締切は金融機関ごとに異なる。","https://atarundesu-magazine.com/atamaga_shimekiri","アタマガ",""],
+["2026-12-31（木）","贈与","住宅取得等資金の贈与税非課税特例の期限","現行法令では2026年12月31日までの贈与が対象（省エネ等住宅1,000万円・その他500万円まで非課税、申告が必要）。延長有無は税制改正で変わる可能性があるため国税庁で最新情報を確認。","https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4508.htm","国税庁 No.4508",""],
+["2026-12-31（木）頃","年末調整","年末調整の精算（勤務先により時期が異なる）","書類提出は10〜11月頃、計算・還付は12月頃が一般的。2026年分は基礎控除・給与所得控除の引き上げが年末調整で精算される。","https://article.ejinzai.jp/column/year-end-adjustment/","税理士.ch",""],
+["2027-01-10（日）","ふるさと納税","ワンストップ特例の申請書・変更届出書の提出期限","寄附先自治体へ必着が原則。日曜日のため自治体により扱いが分かれる。間に合わない場合は確定申告で控除可能。","https://tax-mirai.or.jp/blog/furusato-onestop-kigen/","税理士法人みらい",""],
+["2027-01-12（火）","事業者","2026年12月支給分の源泉所得税等の納付期限（原則）","給与を支払う事業者向け。納期の特例適用事業者は1月20日（水）。","https://article.ejinzai.jp/column/year-end-adjustment/","税理士.ch",""],
+["2027-02-01（月）","事業者","法定調書・給与支払報告書の提出期限","原則1月31日だが2027年は日曜日のため2月1日。","https://article.ejinzai.jp/column/year-end-adjustment/","税理士.ch",""],
+["2027-03-15（月）","確定申告","2026年分 所得税の確定申告・納税期限","申告期間は2月16日（火）〜3月15日（月）。医療費控除・住宅ローン控除1年目などは確定申告が必要。還付申告は1月1日から提出可。","https://article.ejinzai.jp/column/year-end-adjustment/","税理士.ch",""]
+];
+document.getElementById('rows').innerHTML=ITEMS.map(i=>
+ '<tr><td class="date">'+i[0]+'</td><td><span class="cat">'+i[1]+'</span></td>'
+ +'<td><b>'+i[2]+'</b>'+(i[6]?' <span class="check">['+i[6]+']</span>':'')+'<br>'+i[3]+'</td>'
+ +'<td><a href="'+i[4]+'" rel="noopener">'+i[5]+'</a><br><small>確認日：2026-12-11</small></td></tr>').join('');
+</script></body></html>

@@ -1,0 +1,107 @@
+{
+  "checked_at": "2026-12-11",
+  "items": [
+    {
+      "category": "ふるさと納税",
+      "checked_at": "2026-12-11",
+      "date": "2026-12-31",
+      "detail": "2026年分の控除対象は2026年12月31日までに支出した寄附。決済方法・寄附先により受付扱いが異なるため年末案内を確認。",
+      "source": "https://tax-mirai.or.jp/blog/furusato-onestop-kigen/",
+      "source_label": "税理士法人みらい（総務省・法令根拠付き解説）",
+      "title": "2026年分のふるさと納税 寄附・支払い完了",
+      "weekday": "木"
+    },
+    {
+      "category": "税金",
+      "checked_at": "2026-12-11",
+      "date": "2026-12-31",
+      "detail": "対象は2026年1月1日〜12月31日に支払った医療費。家族分合算可。領収書・明細を年末に整理。",
+      "source": "https://atarundesu-magazine.com/atamaga_shimekiri",
+      "source_label": "アタマガ「12月31日が締め切りのお金の手続きまとめ」",
+      "title": "医療費控除・セルフメディケーション税制の対象期間終了",
+      "weekday": "木"
+    },
+    {
+      "category": "投資",
+      "checked_at": "2026-12-11",
+      "date": "2026-12-31",
+      "detail": "使い残しは翌年に繰り越せない。ただし年内枠として数えられるのは受渡日が年内のもの。商品・証券会社ごとに買付締切が早まる（12月中旬〜28日頃の例あり）。",
+      "source": "https://note.com/shin33shin/n/n9838d1952598",
+      "source_label": "note「12月にやっておきたいお金のこと」",
+      "title": "NISA 2026年分の年間投資枠の区切り",
+      "weekday": "木"
+    },
+    {
+      "category": "投資",
+      "checked_at": "2026-12-11",
+      "date": "2026-12-31",
+      "detail": "12月分までが2026年分の所得控除対象。2026年12月分から拠出限度額が引き上げ（企業年金なし会社員の例：月2.3万円→6.2万円）。掛金変更の手続き締切は金融機関ごとに異なるため各金融機関に確認。",
+      "source": "https://atarundesu-magazine.com/atamaga_shimekiri",
+      "source_label": "アタマガ「12月31日が締め切りのお金の手続きまとめ」",
+      "title": "iDeCo 2026年12月分の掛金（所得控除の区切り）",
+      "weekday": "木"
+    },
+    {
+      "category": "贈与",
+      "checked_at": "2026-12-11",
+      "date": "2026-12-31",
+      "detail": "現行法令では2026年12月31日までの贈与が対象（省エネ等住宅1,000万円・その他500万円まで非課税、申告が必要）。延長有無は税制改正で変わる可能性があるため国税庁で最新情報を確認。",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4508.htm",
+      "source_label": "国税庁 No.4508",
+      "title": "住宅取得等資金の贈与税非課税特例の期限",
+      "weekday": "木"
+    },
+    {
+      "category": "年末調整",
+      "checked_at": "2026-12-11",
+      "date": "2026-12-31",
+      "detail": "会社員は10〜11月頃に書類提出、12月頃に計算・還付／追加徴収。社内提出期限は勤務先ごとに異なる。2026年分は基礎控除・給与所得控除の引き上げが年末調整で精算される。",
+      "source": "https://article.ejinzai.jp/column/year-end-adjustment/",
+      "source_label": "税理士.ch「年末調整はいつまでに行う？」",
+      "title": "年末調整の精算（勤務先により時期が異なる）",
+      "weekday": "木"
+    },
+    {
+      "category": "ふるさと納税",
+      "checked_at": "2026-12-11",
+      "date": "2027-01-10",
+      "detail": "寄附先自治体へ必着が原則。2027年1月10日は日曜日のため、自治体により扱いが分かれる（1月10日必着／1月12日まで等）。寄附先の案内を確認し、普通郵便なら早めに投函。間に合わない場合は確定申告で控除可能。",
+      "source": "https://tax-mirai.or.jp/blog/furusato-onestop-kigen/",
+      "source_label": "税理士法人みらい（自治体別扱いの実例付き）",
+      "title": "ワンストップ特例の申請書・変更届出書の提出期限",
+      "weekday": "日"
+    },
+    {
+      "category": "事業者",
+      "checked_at": "2026-12-11",
+      "date": "2027-01-12",
+      "detail": "給与を支払う事業者向け。納期の特例適用事業者は2027年1月20日（水）。",
+      "source": "https://article.ejinzai.jp/column/year-end-adjustment/",
+      "source_label": "税理士.ch「年末調整はいつまでに行う？」",
+      "title": "2026年12月支給分の源泉所得税等の納付期限（原則）",
+      "weekday": "火"
+    },
+    {
+      "category": "事業者",
+      "checked_at": "2026-12-11",
+      "date": "2027-02-01",
+      "detail": "原則1月31日だが2027年は日曜日のため2月1日。給与支払報告書は翌年度の住民税計算に使われる。",
+      "source": "https://article.ejinzai.jp/column/year-end-adjustment/",
+      "source_label": "税理士.ch「年末調整はいつまでに行う？」",
+      "title": "法定調書・給与支払報告書の提出期限",
+      "weekday": "月"
+    },
+    {
+      "category": "確定申告",
+      "checked_at": "2026-12-11",
+      "date": "2027-03-15",
+      "detail": "申告期間は2027年2月16日（火）〜3月15日（月）。医療費控除・住宅ローン控除1年目・ワンストップ特例が無効になる場合は確定申告が必要。還付申告は1月1日から提出可（5年間）。",
+      "source": "https://article.ejinzai.jp/column/year-end-adjustment/",
+      "source_label": "税理士.ch「年末調整はいつまでに行う？」",
+      "title": "2026年分 所得税の確定申告・納税期限",
+      "weekday": "月"
+    }
+  ],
+  "note": "期限は原則。自治体・勤務先・金融機関により扱いが異なる場合があるため、各行の出典と案内を確認すること。",
+  "title": "制度・手続き・お金の締切DB 第1版（2026年12月分＋年明け関連）"
+}
