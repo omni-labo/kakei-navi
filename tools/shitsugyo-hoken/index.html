@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>失業保険（雇用保険・基本手当）シミュレーター｜日額・給付日数・総額の目安｜家計見直しナビ</title>
+<link rel="canonical" href="https://omni-labo.github.io/kakei-navi/tools/shitsugyo-hoken/">
+<meta name="description" content="無料・登録不要・入力は送信されません。2026年8月1日改定の基準で、離職前6か月の平均月給・年齢・雇用保険の加入期間・離職理由から、失業保険（基本手当）の日額・所定給付日数・総額の目安を計算します。賞与は計算に入りません。">
+<meta property="og:title" content="失業保険（雇用保険・基本手当）シミュレーター">
+<meta property="og:description" content="日額・所定給付日数・総額の目安を計算。2026年8月1日改定基準。入力は送信されません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omni-labo.github.io/kakei-navi/tools/shitsugyo-hoken/">
+<style>
+:root{--ink:#1a2b3c;--sub:#5a6b7a;--line:#8aa0b4;--accent:#0b6e4f;--bg:#f6f8fa;--warn:#fff7e6}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:16px}header{padding:20px 0 4px}h1{font-size:1.45rem;line-height:1.4;margin:.2em 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+label{display:block;font-weight:600;margin:14px 0 4px;font-size:.95rem}.hint{font-weight:400;color:var(--sub);font-size:.82rem}
+input,select{width:100%;padding:12px;font-size:1.05rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{width:100%;padding:14px;font-size:1.05rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;margin-top:18px;cursor:pointer}
+button.sub{background:#e8eef3;color:var(--ink)}
+.result .amt{font-size:2rem;font-weight:800;color:var(--accent);text-align:center}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left}td:last-child{text-align:right;word-break:break-all}
+.warn{background:var(--warn);border:1px solid #f0dcb0;border-radius:10px;padding:12px 14px;font-size:.88rem}
+.err{color:#b00020;font-weight:700}.scroll{overflow-x:auto}a{color:var(--accent);padding:10px 4px;display:inline-block}input:focus,select:focus,button:focus,a:focus{outline:3px solid #0b6e4f;outline-offset:2px}.scroll:focus{outline:3px solid #0b6e4f}footer{color:var(--sub);font-size:.82rem;padding:20px 0 40px}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"失業保険（雇用保険・基本手当）シミュレーター","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-12"}</script></head><body><main class="wrap">
+<header>
+<h1>失業保険（雇用保険・基本手当）シミュレーター</h1>
+<p>離職前6か月の平均月給・離職時の年齢・雇用保険の加入期間・離職理由から、<b>基本手当日額（1日あたり）・所定給付日数・総額の目安</b>を計算します。入力内容はブラウザ内だけで計算され、送信されません。本ページに広告・アフィリエイトリンクはありません（内部リンク先のページには広告がある場合があります）。</p>
+<p class="hint">最終確認日：2026年12月12日（日額の基準は2026年8月1日改定分。毎年8月1日に見直されます）</p>
+<p class="warn"><b>対象範囲：</b>65歳未満で離職し、一般被保険者として基本手当を受ける場合の概算です。65歳以上は高年齢求職者給付金（一時金）で計算が異なります。受給には「すぐに働ける状態で求職活動をしていること」などの要件があり、実際に受け取れるか・離職理由の判定はハローワークが行います。</p>
+<p><a href="../taishokukin/">退職金の税金シミュレーター</a> ｜ <a href="../deadlines/">制度・手続き締切DB</a> ｜ <a href="../../">家計見直しナビ トップ</a></p>
+</header>
+
+<div class="card">
+<label for="monthlyMan">離職前6か月の平均月給（万円・税込）<span class="hint"> 賞与など3か月を超える期間ごとに支払われる賃金と、臨時の賃金は含めません。残業代・通勤手当など毎月決まって支払われた賃金は含みます</span></label>
+<input id="monthlyMan" type="number" inputmode="decimal" value="30" min="1" max="300" step="0.1">
+<div class="row">
+<div><label for="age">離職時の年齢（歳）</label>
+<input id="age" type="number" inputmode="numeric" value="35" min="15" max="64" step="1"></div>
+<div><label for="period">雇用保険の算定基礎期間（被保険者であった期間）<span class="hint"> 前の会社の期間は、空白1年超や前回受給済みなどの場合を除き通算できる場合があります</span></label>
+<select id="period">
+<option value="0">1年未満</option>
+<option value="1">1年以上5年未満</option>
+<option value="2">5年以上10年未満</option>
+<option value="3" selected>10年以上20年未満</option>
+<option value="4">20年以上</option>
+</select></div>
+</div>
+<label for="reason">離職理由</label>
+<select id="reason">
+<option value="jiko" selected>自己都合（正当な理由なし）</option>
+<option value="teinen">定年・契約期間満了（雇い止めを除く）</option>
+<option value="tokutei">倒産・解雇（重責解雇を除く）など会社都合／更新希望があったのに更新されなかった雇い止め</option>
+<option value="riyu">病気・介護など正当な理由のある自己都合</option>
+<option value="juuseki">重責解雇（自己の重大な理由による解雇）</option>
+</select>
+<p class="hint">離職理由の最終判定はハローワークが行います。分からない場合は「自己都合」で試算し、下の比較表で会社都合等の場合も確認してください。雇い止めで会社都合並みの日数になるのは2027年3月31日までの離職が対象の暫定措置です。</p>
+<label for="konnan" style="font-weight:400"><input id="konnan" type="checkbox" style="width:auto"> 障害者等の就職困難者に当てはまる（給付日数が上乗せされます。給付制限・受給要件は離職理由で決まります）</label>
+<p class="warn" id="expiryWarn" hidden>雇い止めで会社都合並みの給付日数になる暫定措置は2027年3月31日までの離職が対象です。それ以後の離職では日数が変わる場合があります。ハローワークでご確認ください。</p>
+<p class="err" id="error" role="alert"></p>
+<button onclick="calc(true)">日額・給付日数・総額の目安を計算する</button>
+<button class="sub" onclick="copyUrl()">この条件のURLをコピー（開いた人に月給等の条件が見えます）</button>
+<p class="hint" id="copyMsg" aria-live="polite" style="word-break:break-all"></p>
+</div>
+
+<div class="card result" id="result">
+<p class="hint" style="text-align:center;margin:0">初期表示は入力例の結果です。条件を変えると自動で再計算されます</p><p style="margin:0;text-align:center">基本手当日額の目安（1日あたり・要件を満たした場合）</p>
+<div class="amt" id="daily" >—</div>
+<p class="hint" id="eligibility" style="text-align:center"></p>
+<p class="hint">表は横にスクロールできます。</p><div class="scroll" tabindex="0"><table id="summary"><caption>基本手当の要約</caption></table></div>
+<h2 style="font-size:1.05rem">離職理由で比べると（同じ月給・年齢・加入期間）</h2>
+<div class="scroll" tabindex="0"><table id="compare"><caption>離職理由別の比較</caption></table></div>
+<p id="interpret" class="hint"></p>
+<p>次に確認：<a href="../taishokukin/">退職金の税金シミュレーター</a> ｜ <a href="../deadlines/">制度・手続き締切DB</a> ｜ <a href="../../koteihi.html">固定費見直しチェックリスト</a> ｜ <a href="../../hoken.html">保険の見直し</a></p>
+</div>
+
+<div class="card"><h2 style="font-size:1.1rem;margin-top:0">計算式と前提</h2>
+<p><b>賃金日額 ＝ 離職前6か月に支払われた賃金の合計 ÷ 180</b>（本ツールは平均月給×6÷180＝平均月給÷30で計算）。<b>基本手当日額 ＝ 賃金日額 × 給付率</b>で、給付率は賃金日額が低いほど高く、2026年8月1日改定基準では賃金日額5,480円未満で80%、13,490円超で50%（60〜64歳は12,120円超で45%）、その間は段階的に下がります。日額には年齢区分ごとの上限（30歳未満7,450円／30〜44歳8,270円／45〜59歳9,110円／60〜64歳7,830円）と下限2,562円があります。日額の1円未満は切り捨てて表示します。</p>
+<p><b>所定給付日数</b>は離職理由・年齢・加入期間で決まります。一般の受給資格者は加入10年未満90日／10年以上20年未満120日／20年以上150日。特定受給資格者等は年齢と加入期間に応じて90〜330日、就職困難者は150日または300日・360日です。</p>
+<div class="warn"><b>概算です。次の点に注意してください。</b>
+<ul style="margin:.4em 0;padding-left:1.2em">
+<li>受給要件：原則として、自己都合等は離職前2年間に被保険者期間12か月以上、倒産・解雇等の特定受給資格者・特定理由離職者は離職前1年間に6か月以上が必要です。加入期間が短い場合は受け取れないことがあります。</li>
+<li>支給開始まで：受給資格決定日以後の失業日を通算して7日間の待期期間があります。正当な理由のない自己都合離職（2025年4月1日以後の離職）は原則1か月の給付制限が加わります（5年間に2回以上の自己都合離職で受給資格決定を受けた場合や重責解雇は3か月）。初回振込は給付制限がなくても申込みから約1か月後が目安です。</li>
+<li>受給期間は原則、離職日の翌日から1年間です（所定給付日数が330日の場合は1年＋30日、360日の場合は1年＋60日。病気・育児等で30日以上就職できない場合は延長制度があります）。期間を過ぎると残りの日数があっても支給されません。</li>
+<li>賃金日額は離職票の賃金をもとにハローワークが算定します。月給の変動が大きい場合や、被保険者期間として数える月が6か月に満たない場合などは、本ツールの平均月給からの概算とずれます。</li>
+<li>再就職手当の目安は、残日数の割合に応じた支給率（2/3以上70%・1/3以上60%）と日額上限（59歳以下6,745円・60〜64歳5,454円、2026年8月1日改定）で計算した概算で、受給要件（待期満了後の就職、1年超の雇用見込み等）を満たす場合に限ります。就業促進定着手当は含みません。基本手当は非課税で、社会保険料もかかりませんが、国民健康保険料・国民年金保険料は別途かかります（免除・減額の制度がある場合があります）。</li>
+</ul>
+正確な額と要件は、ハローワークの案内でご確認ください。</div>
+<h3 style="font-size:1rem">出典（2026年12月12日確認）</h3>
+<ul style="font-size:.88rem;padding-left:1.2em">
+<li><a href="https://www.hellowork.mhlw.go.jp/help/question05.html" rel="noopener noreferrer" target="_blank">ハローワークインターネットサービス「よくあるご質問（雇用保険について）」</a>（所定給付日数・待期・給付制限）</li>
+<li>厚生労働省・都道府県労働局・ハローワーク「雇用保険の基本手当日額が変更になります〜令和8年8月1日から〜」（賃金日額・基本手当日額の上限・下限と計算方法）</li>
+</ul>
+</div>
+
+<div class="card"><h2 style="font-size:1.1rem;margin-top:0">月給別の日額 早見表（35歳・試算）</h2>
+<p class="hint">賞与なしで毎月同額の場合の試算です。年齢区分で上限が変わります。</p>
+<div class="scroll" tabindex="0"><table><caption>平均月給別の基本手当日額</caption><tr><th scope="col">平均月給</th><th scope="col">賃金日額</th><th scope="col">基本手当日額</th><th scope="col">90日分の総額</th></tr>
+<tr><td>15万円</td><td>5,000円</td><td>4,000円</td><td>360,000円</td></tr>
+<tr><td>20万円</td><td>6,667円</td><td>5,037円</td><td>453,330円</td></tr>
+<tr><td>25万円</td><td>8,333円</td><td>5,776円</td><td>519,840円</td></tr>
+<tr><td>30万円</td><td>10,000円</td><td>6,307円</td><td>567,630円</td></tr>
+<tr><td>40万円</td><td>13,333円</td><td>6,744円</td><td>606,960円</td></tr>
+<tr><td>50万円</td><td>16,667円</td><td>8,270円（上限）</td><td>744,300円</td></tr>
+</table></div>
+<p>例：平均月給30万円・35歳なら日額6,307円。自己都合で加入10年以上20年未満なら120日分で総額756,840円が目安です。年収が高くても賞与分は入らないため、賞与の割合が大きい人は日額が下がります。</p>
+<h2 style="font-size:1.05rem">手続きの流れ</h2>
+<p>退職後、会社から離職票を受け取り、住所地のハローワークで求職の申込みと受給資格の決定を受けます。その後、雇用保険説明会、失業認定日（原則4週間に1回）での認定を経て、指定口座へ振り込まれます。離職票の離職理由欄は提出前に必ず確認してください。</p>
+<h2 style="font-size:1.05rem">よくある質問</h2>
+<p><b>賞与は計算に入りますか。</b> 入りません。3か月を超える期間ごとに支払われる賃金は賃金日額に含みません。</p>
+<p><b>自己都合でも受け取れますか。</b> 要件を満たせば受け取れますが、待期7日に加えて原則1か月の給付制限があります。教育訓練等を受けることで給付制限が解除される場合があります。</p>
+<p><b>転職先が決まってから辞める場合は使えますか。</b> 失業の状態が前提のため、空白期間がなければ基本手当は支給されません。</p>
+<p><b>入力は送信されますか。</b> 送信されません。ブラウザ内で計算します。</p>
+</div>
+<footer>家計見直しナビ｜運営：家計ラボ編集部。固定費・税金・制度の計算ツール。本ページは情報提供を目的とした概算ツールであり、受給資格の判定ではありません。最終確認日：2026年12月12日。改定履歴：2026年12月12日公開（2026年8月1日改定基準）。次回見直し：2027年8月1日改定時。本ページに広告・アフィリエイトリンクはありません。｜<a href="../../privacy.html">プライバシーポリシー</a>｜<a href="../../policy.html">運営方針</a></footer>
+</main>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('ja-JP')+' 円';
+const $=id=>document.getElementById(id);
+// 2026年8月1日改定基準
+const CAPS=[{maxAge:29,wageCap:14900,dailyCap:7450},{maxAge:44,wageCap:16540,dailyCap:8270},{maxAge:59,wageCap:18220,dailyCap:9110},{maxAge:64,wageCap:17400,dailyCap:7830}];
+const WAGE_FLOOR=3203, DAILY_FLOOR=2562;
+function dailyBenefit(wageDaily,age){
+  const cap=CAPS.find(c=>age<=c.maxAge);
+  const w=Math.min(Math.max(wageDaily,WAGE_FLOOR),cap.wageCap);
+  let y;
+  if(age>=60){
+    if(w<5480)y=0.8*w;
+    else if(w<=12120)y=Math.min(0.8*w-0.35*((w-5480)/6640)*w,0.05*w+4848);
+    else y=0.45*w;
+  }else{
+    if(w<5480)y=0.8*w;
+    else if(w<=13490)y=0.8*w-0.3*((w-5480)/8010)*w;
+    else y=0.5*w;
+  }
+  return Math.min(Math.max(Math.floor(y),DAILY_FLOOR),cap.dailyCap);
+}
+function benefitDays(reason,age,period,konnan){
+  if(konnan)return period===0?150:(age>=45?360:300);
+  if(reason!=='tokutei')return period>=4?150:period>=3?120:90;
+  const rows=age<30?[90,90,120,180,180]:age<35?[90,120,180,210,240]:age<45?[90,150,180,240,270]:age<60?[90,180,240,270,330]:[90,150,180,210,240];
+  return rows[period];
+}
+function readInputs(){
+  const manRaw=$('monthlyMan').value, ageRaw=$('age').value;
+  const man=Number(manRaw), age=Number(ageRaw);
+  if(manRaw===''||!(man>=1)||man>300)return{error:'平均月給は1万円以上300万円以下で入力してください。'};
+  if(ageRaw===''||!Number.isInteger(age)||age<15||age>64)return{error:'年齢は15歳以上64歳以下の整数で入力してください。65歳以上は高年齢求職者給付金で計算が異なります。'};
+  return{man,age,period:Number($('period').value),reason:$('reason').value,konnan:$('konnan').checked};
+}
+const REASON_LABEL={jiko:'自己都合',teinen:'定年・契約満了',tokutei:'会社都合・雇い止め等',riyu:'正当な理由のある自己都合',juuseki:'重責解雇'};
+const RESTRICTION={jiko:'待期7日＋給付制限原則1か月',teinen:'待期7日（給付制限なし）',tokutei:'待期7日（給付制限なし）',riyu:'待期7日（給付制限なし）',juuseki:'待期7日＋給付制限3か月'};
+const PERIOD_LABEL=['1年未満','1年以上5年未満','5年以上10年未満','10年以上20年未満','20年以上'];
+function calc(scroll){
+  const inp=readInputs();
+  if(inp.error){$('error').textContent=inp.error;$('result').style.opacity='0.45';document.querySelector('.amt').textContent='—（入力エラー：結果は未更新です）';return false;}
+  $('error').textContent='';$('copyMsg').textContent='';$('result').style.opacity='1';
+  const{man,age,period,reason,konnan}=inp;
+  const wageDaily=man*10000/30;
+  const daily=dailyBenefit(wageDaily,age);
+  const days=benefitDays(reason,age,period,konnan);
+  $('daily').textContent=fmt(daily);
+  let elig='';
+  if((reason==='jiko'||reason==='juuseki'||reason==='teinen')&&period===0)elig='⚠ 算定基礎期間1年未満のため、受給要件（離職前2年間に被保険者期間12か月以上）を満たさない可能性が高いです。金額は要件を満たした場合の目安です。';
+  else if((reason==='tokutei'||reason==='riyu')&&period===0)elig='⚠ 離職前1年間に被保険者期間6か月以上ないと受給要件を満たしません。金額は要件を満たした場合の目安です。';
+  else elig='受給要件は算定基礎期間とは別に、離職前2年間（会社都合等は1年間）の被保険者期間で判定されます。';
+  $('eligibility').textContent=elig;
+  $('summary').innerHTML='<caption>基本手当の要約</caption>'+
+    '<tr><th scope="row">平均月給（賞与除く）・年齢</th><td>'+man+'万円・'+age+'歳</td></tr>'+
+    '<tr><th scope="row">賃金日額（平均月給÷30）</th><td>'+fmt(wageDaily)+'</td></tr>'+
+    '<tr><th scope="row">基本手当日額</th><td>'+fmt(daily)+'</td></tr>'+
+    '<tr><th scope="row">給付率（上限・下限適用後の賃金日額比）</th><td>約'+(daily/Math.min(Math.max(wageDaily,3203),CAPS.find(c=>age<=c.maxAge).wageCap)*100).toFixed(1)+'%'+(wageDaily>CAPS.find(c=>age<=c.maxAge).wageCap?'（上限適用）':wageDaily<3203?'（下限適用）':'')+'</td></tr>'+
+    '<tr><th scope="row">離職理由・加入期間</th><td>'+REASON_LABEL[reason]+'・'+PERIOD_LABEL[period]+'</td></tr>'+
+    '<tr><th scope="row">所定給付日数</th><td>'+days+'日</td></tr>'+
+    '<tr><th scope="row">総額の目安（日額×日数）</th><td>'+fmt(daily*days)+'</td></tr>'+
+    '<tr><th scope="row">28日分（認定1回分）の目安</th><td>'+fmt(daily*28)+'</td></tr>'+'<tr><th scope="row">30日換算の目安</th><td>'+fmt(daily*30)+'</td></tr>'+
+    '<tr><th scope="row">再就職手当の目安（残日数ちょうど2/3で再就職・70%。早く就職するほど増えます）</th><td>'+fmt(Math.min(daily,age>=60?5454:6745)*Math.ceil(days*2/3)*0.7)+'</td></tr>'+
+    '<tr><th scope="row">再就職手当の目安（残日数ちょうど1/3で再就職・60%）</th><td>'+fmt(Math.min(daily,age>=60?5454:6745)*Math.ceil(days/3)*0.6)+'</td></tr>'+
+    '<tr><th scope="row">支給開始まで</th><td>'+RESTRICTION[reason]+'</td></tr>';
+  $('compare').innerHTML='<caption>離職理由別の比較</caption><tr><th scope="col">離職理由</th><th scope="col">所定給付日数</th><th scope="col">総額の目安</th><th scope="col">支給開始まで</th></tr>'+
+    ['jiko','teinen','tokutei','riyu','juuseki'].map(r=>{const d=benefitDays(r,age,period,konnan);return '<tr><td>'+REASON_LABEL[r]+(r===reason?'（選択中）':'')+'</td><td>'+d+'日</td><td>'+fmt(daily*d)+'</td><td>'+RESTRICTION[r]+'</td></tr>';}).join('');
+  $('interpret').textContent='読み方：日額'+fmt(daily)+'は平均月給の約'+(daily*30/(man*10000)*100).toFixed(0)+'%（30日換算）です。総額は失業の状態が続いて全日数分を受け取った場合の上限の目安で、再就職すればそこで止まります（再就職手当の対象になる場合があります）。';
+  if(scroll){$('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('daily').setAttribute('tabindex','-1');$('daily').focus({preventScroll:true});}
+  return true;
+}
+function copyUrl(){
+  if(!calc(false)){$('copyMsg').textContent='入力を直してからコピーしてください。';return;}
+  const q=new URLSearchParams({m:$('monthlyMan').value,a:$('age').value,p:$('period').value,r:$('reason').value,k:$('konnan').checked?'1':'0'});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>{$('copyMsg').textContent='URLをコピーしました。';},()=>{$('copyMsg').textContent=url;});}
+  else{$('copyMsg').textContent=url;}
+}
+(function init(){
+  const q=new URLSearchParams(location.search);
+  if(q.get('m'))$('monthlyMan').value=q.get('m');
+  if(q.get('a'))$('age').value=q.get('a');
+  if(['0','1','2','3','4'].includes(q.get('p')))$('period').value=q.get('p');
+  if(['jiko','teinen','tokutei','riyu','juuseki'].includes(q.get('r')))$('reason').value=q.get('r');
+  if(q.get('k')==='1')$('konnan').checked=true;
+  ['monthlyMan','age','period','reason','konnan'].forEach(id=>{
+    $(id).addEventListener('input',()=>calc(false));
+    $(id).addEventListener('change',()=>calc(false));
+  });
+  if(new Date()>new Date('2027-03-31T23:59:59+09:00'))$('expiryWarn').hidden=false;
+  calc(false);
+})();
+</script><noscript><p class="warn">このツールはJavaScriptが必要です。計算式と出典は上の説明をご覧ください。</p></noscript>
+</body></html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>退職金の税金シミュレーター｜所得税・住民税・手取りの目安｜家計見直しナビ</title>
+<link rel="canonical" href="https://omni-labo.github.io/kakei-navi/tools/taishokukin/">
+<meta name="description" content="無料・登録不要・入力は送信されません。退職金の額と勤続年数から、退職所得控除額・課税退職所得金額・所得税（復興特別所得税込み）・住民税・手取りの目安を計算します。一般・短期・特定役員の区分に対応。">
+<meta property="og:title" content="退職金の税金シミュレーター">
+<meta property="og:description" content="退職所得控除・所得税・住民税・手取りの目安を計算。入力は送信されません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omni-labo.github.io/kakei-navi/tools/taishokukin/">
+<style>
+:root{--ink:#1a2b3c;--sub:#5a6b7a;--line:#8aa0b4;--accent:#0b6e4f;--bg:#f6f8fa;--warn:#fff7e6}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:16px}header{padding:20px 0 4px}h1{font-size:1.45rem;line-height:1.4;margin:.2em 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+label{display:block;font-weight:600;margin:14px 0 4px;font-size:.95rem}.hint{font-weight:400;color:var(--sub);font-size:.82rem}
+input,select{width:100%;padding:12px;font-size:1.05rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{width:100%;padding:14px;font-size:1.05rem;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;margin-top:18px;cursor:pointer}
+button.sub{background:#e8eef3;color:var(--ink)}
+.result .amt{font-size:2rem;font-weight:800;color:var(--accent);text-align:center}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left}td:last-child{text-align:right;word-break:break-all}
+.warn{background:var(--warn);border:1px solid #f0dcb0;border-radius:10px;padding:12px 14px;font-size:.88rem}
+.err{color:#b00020;font-weight:700}.scroll{overflow-x:auto}a{color:var(--accent);padding:10px 4px;display:inline-block}input:focus,select:focus,button:focus,a:focus{outline:3px solid #0b6e4f;outline-offset:2px}.scroll:focus{outline:3px solid #0b6e4f}footer{color:var(--sub);font-size:.82rem;padding:20px 0 40px}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"退職金の税金シミュレーター","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-12"}</script></head><body><main class="wrap">
+<header>
+<h1>退職金の税金シミュレーター</h1>
+<p>退職金の額と勤続年数から、<b>退職所得控除額・課税退職所得金額・所得税（復興特別所得税込み）・住民税・手取りの目安</b>を計算します。入力内容はブラウザ内だけで計算され、送信されません。本ページに広告・アフィリエイトリンクはありません（内部リンク先のページには広告がある場合があります）。</p>
+<p class="hint">最終確認日：2026年12月12日（令和8年分の所得税の税額表。2027年分以後は防衛特別所得税1.0%が創設される一方、復興特別所得税が2.1%から1.1%に下がり、合計2.1%で税額は変わりません）</p>
+<p class="warn"><b>前提：</b>「退職所得の受給に関する申告書」を支払者に提出している場合の源泉徴収・特別徴収の概算です。提出していない場合は退職金の額から一律20.42%の所得税等が源泉徴収され、確定申告で精算します。</p>
+<p><a href="../shitsugyo-hoken/">失業保険シミュレーター</a> ｜ <a href="../deadlines/">制度・手続き締切DB</a> ｜ <a href="../../">家計見直しナビ トップ</a></p>
+</header>
+
+<div class="card">
+<p class="warn">過去に退職金やiDeCo・企業型DCの一時金を受け取ったことがある人は、退職所得控除額が調整され結果が変わります（本ツール未反映）。</p>
+<div class="row">
+<div><label for="amountMan">退職金の額（万円・税引前）</label>
+<input id="amountMan" type="number" inputmode="numeric" value="1000" min="0" max="100000" step="10"></div>
+<div><label for="years">勤続年数（年）<span class="hint"> 1年未満の端数は切り上げて入力（例：10年2か月→11年）</span></label>
+<input id="years" type="number" inputmode="numeric" value="20" min="1" max="60" step="1"></div>
+</div>
+<label for="kind">退職手当等の区分</label>
+<select id="kind">
+<option value="ippan" selected>一般退職手当等（通常の退職金）</option>
+<option value="tanki">短期退職手当等（役員等以外で勤続5年以下）</option>
+<option value="yakuin">特定役員退職手当等（役員等として勤続5年以下）</option>
+</select>
+<p class="hint">勤続5年以下の場合は原則として短期か特定役員のどちらかになります。勤続6年以上は通常「一般」です。退職手当等が複数区分に分かれる場合や、iDeCo・企業型DC一時金と重なる場合は本ツールの対象外です。</p>
+<label for="shogai" style="font-weight:400"><input id="shogai" type="checkbox" style="width:auto"> 障害者となったことが直接の原因で退職した（退職所得控除額に100万円加算）</label>
+<p class="err" id="error" role="alert"></p>
+<button onclick="calc(true)">税金と手取りの目安を計算する</button>
+<button class="sub" onclick="copyUrl()">この条件のURLをコピー（開いた人に退職金額等の条件が見えます）</button>
+<p class="hint" id="copyMsg" aria-live="polite" style="word-break:break-all"></p>
+</div>
+
+<div class="card result" id="result">
+<p class="hint" style="text-align:center;margin:0">初期表示は入力例の結果です。条件を変えると自動で再計算されます</p><p style="margin:0;text-align:center">手取りの目安（所得税・住民税を差し引いた額）</p>
+<div class="amt" id="net" >—</div>
+<p class="hint">表は横にスクロールできます。</p><div class="scroll" tabindex="0"><table id="summary"><caption>退職金の税金の要約</caption></table></div>
+<h2 style="font-size:1.05rem">勤続年数で比べると（同じ退職金の額・一般区分・障害加算なし）</h2>
+<div class="scroll" tabindex="0"><table id="compare"><caption>勤続年数別の比較</caption></table></div>
+<p id="interpret" class="hint"></p>
+<p>次に確認：<a href="../shitsugyo-hoken/">失業保険シミュレーター</a> ｜ <a href="../deadlines/">制度・手続き締切DB</a> ｜ <a href="../furusato/">ふるさと納税シミュレーター</a> ｜ <a href="../../koteihi.html">固定費見直しチェックリスト</a></p>
+</div>
+
+<div class="card"><h2 style="font-size:1.1rem;margin-top:0">計算式と前提</h2>
+<p><b>退職所得控除額</b>：勤続20年以下は40万円×勤続年数（80万円未満は80万円）、20年超は800万円＋70万円×（勤続年数−20年）。<b>課税退職所得金額</b>：一般は（退職金−退職所得控除額）×1/2、短期は差額300万円以下なら×1/2・300万円超なら150万円＋（退職金−300万円−退職所得控除額）、特定役員は差額そのまま（1/2なし）。課税退職所得金額の1,000円未満は切り捨てます。</p>
+<p><b>所得税等</b>は課税退職所得金額に税率（5〜45%）を掛けて控除額を引いた額に102.1%（復興特別所得税込み）を掛け、1円未満を切り捨てます。<b>住民税</b>は課税退職所得金額に市区町村民税6%・道府県民税4%（それぞれ100円未満切り捨て）を掛けた額が目安で、支払時に特別徴収されます。</p>
+<div class="warn"><b>概算です。次の点は反映していません。</b>
+<ul style="margin:.4em 0;padding-left:1.2em">
+<li>障害者となったことが直接の原因で退職した場合は、入力欄のチェックで退職所得控除額に100万円を加算できます。</li>
+<li>過去に退職金を受け取り、勤続期間が重複する場合や、iDeCo・企業型DC一時金と重なる場合は退職所得控除額が調整されます（本ツール未反映）。</li>
+<li>退職金を受け取る年の給与など他の所得とは分離課税のため、他の所得の額で税率は変わりません。ただし医療費控除などで確定申告する場合は退職所得の金額も記載が必要です。</li>
+<li>住民税の税率は標準税率10%で計算しています。自治体により異なる場合があります。</li>
+<li>死亡により相続人などが受け取る退職金（死亡後3年以内に支払が確定したもの）は相続税の対象で、本ツールの計算とは異なります。</li>
+</ul>
+正確な額は、支払者の源泉徴収票と国税庁の案内でご確認ください。</div>
+<h3 style="font-size:1rem">出典（2026年12月12日確認）</h3>
+<ul style="font-size:.88rem;padding-left:1.2em">
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2732.htm" rel="noopener noreferrer" target="_blank">国税庁 No.2732「退職手当等に対する源泉徴収」</a>（退職所得控除額・区分別の課税退職所得金額・計算例）</li>
+<li><a href="https://www.nta.go.jp/publication/pamph/koho/kurashi/html/02_3.htm" rel="noopener noreferrer" target="_blank">国税庁「退職金と税」</a>（令和8年分所得税の税額表・申告書未提出時の20.42%）</li>
+</ul>
+</div>
+
+<div class="card"><h2 style="font-size:1.1rem;margin-top:0">退職所得控除額 早見表</h2>
+<div class="scroll" tabindex="0"><table><caption>勤続年数別の退職所得控除額</caption><tr><th scope="col">勤続年数</th><th scope="col">退職所得控除額</th></tr>
+<tr><td>5年</td><td>200万円</td></tr>
+<tr><td>10年</td><td>400万円</td></tr>
+<tr><td>15年</td><td>600万円</td></tr>
+<tr><td>20年</td><td>800万円</td></tr>
+<tr><td>25年</td><td>1,150万円</td></tr>
+<tr><td>30年</td><td>1,500万円</td></tr>
+<tr><td>35年</td><td>1,850万円</td></tr>
+<tr><td>40年</td><td>2,200万円</td></tr>
+</table></div>
+<p>例：退職金800万円・勤続10年2か月（11年）なら控除額440万円、課税退職所得金額180万円、所得税等91,890円（国税庁の計算例）。退職金が控除額以下なら所得税・住民税はかかりません。</p>
+<h2 style="font-size:1.05rem">手続きの流れ</h2>
+<p>退職金を受け取るまでに「退職所得の受給に関する申告書」を支払者に提出すると、源泉徴収だけで所得税等の課税関係が終了し、原則として確定申告は不要です。提出し忘れると一律20.42%が源泉徴収され、確定申告で精算することになります。</p>
+<h2 style="font-size:1.05rem">よくある質問</h2>
+<p><b>退職金に税金がかからないのはいくらまでですか。</b> 現行制度では退職所得控除額までです。勤続20年なら800万円まで、30年なら1,500万円まで非課税です。</p>
+<p><b>勤続年数の端数はどう数えますか。</b> 1年未満の端数は、たとえ1日でも1年として計算します。</p>
+<p><b>確定申告は必要ですか。</b> 申告書を提出していれば原則不要です。医療費控除などで申告する場合は退職所得も記載します。</p>
+<p><b>入力は送信されますか。</b> 送信されません。ブラウザ内で計算します。</p>
+</div>
+<footer>家計見直しナビ｜運営：家計ラボ編集部。固定費・税金・制度の計算ツール。本ページは情報提供を目的とした概算ツールであり、税務相談ではありません。最終確認日：2026年12月12日。改定履歴：2026年12月12日公開（令和8年分税額表）。次回見直し：税制改正時。本ページに広告・アフィリエイトリンクはありません。｜<a href="../../privacy.html">プライバシーポリシー</a>｜<a href="../../policy.html">運営方針</a></footer>
+</main>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('ja-JP')+' 円';
+const $=id=>document.getElementById(id);
+function deduction(years,shogai){
+  const d=years<=20?400000*years:8000000+700000*(years-20);
+  return Math.max(d,800000)+(shogai?1000000:0);
+}
+function taxable(amount,years,kind,shogai){
+  const diff=Math.max(amount-deduction(years,shogai),0);
+  let t;
+  if(kind==='yakuin')t=diff;
+  else if(kind==='tanki')t=diff<=3000000?diff/2:1500000+(diff-3000000);
+  else t=diff/2;
+  return Math.floor(t/1000)*1000;
+}
+function incomeTax(t){
+  const brackets=[[1949000,0.05,0],[3299000,0.10,97500],[6949000,0.20,427500],[8999000,0.23,636000],[17999000,0.33,1536000],[39999000,0.40,2796000],[Infinity,0.45,4796000]];
+  if(t<=0)return 0;
+  const b=brackets.find(x=>t<=x[0]);
+  return Math.floor((t*b[1]-b[2])*1.021+1e-6);
+}
+function calcAll(amount,years,kind,shogai){
+  const ded=deduction(years,shogai),tax=taxable(amount,years,kind,shogai);
+  const it=incomeTax(tax),rt=Math.floor(tax*0.06/100)*100+Math.floor(tax*0.04/100)*100;
+  return{ded,tax,it,rt,net:amount-it-rt};
+}
+const KIND_LABEL={ippan:'一般退職手当等',tanki:'短期退職手当等',yakuin:'特定役員退職手当等'};
+function readInputs(){
+  const manRaw=$('amountMan').value, yearsRaw=$('years').value, kind=$('kind').value;
+  const man=Number(manRaw), years=Number(yearsRaw);
+  if(manRaw===''||!Number.isInteger(man)||man<0||man>100000)return{error:'退職金の額は0万円以上10億円以下（万円単位）で入力してください。'};
+  if(yearsRaw===''||!Number.isInteger(years)||years<1||years>60)return{error:'勤続年数は1年以上60年以下の整数で入力してください。'};
+  if(kind!=='ippan'&&years>5)return{error:'短期・特定役員の区分は勤続5年以下の場合です。勤続6年以上は「一般」を選んでください（役員期間と従業員期間が混在する場合は対象外です）。'};
+  if(kind==='ippan'&&years<=5)return{error:'勤続5年以下は原則として短期退職手当等か特定役員退職手当等です。区分を選び直してください。'};
+  return{amount:man*10000,years,kind,shogai:$('shogai').checked};
+}
+function calc(scroll){
+  const inp=readInputs();
+  if(inp.error){$('error').textContent=inp.error;$('result').style.opacity='0.45';document.querySelector('.amt').textContent='—（入力エラー：結果は未更新です）';return false;}
+  $('error').textContent='';$('copyMsg').textContent='';$('result').style.opacity='1';
+  const{amount,years,kind,shogai}=inp;
+  const r=calcAll(amount,years,kind,shogai);
+  $('net').textContent=fmt(r.net);
+  $('summary').innerHTML='<caption>退職金の税金の要約</caption>'+
+    '<tr><th scope="row">退職金の額・勤続年数・区分</th><td>'+fmt(amount)+'・'+years+'年・'+KIND_LABEL[kind]+'</td></tr>'+
+    '<tr><th scope="row">退職所得控除額</th><td>'+fmt(r.ded)+'</td></tr>'+
+    '<tr><th scope="row">課税退職所得金額</th><td>'+fmt(r.tax)+'</td></tr>'+
+    '<tr><th scope="row">所得税等（復興特別所得税込み）</th><td>'+fmt(r.it)+'</td></tr>'+
+    '<tr><th scope="row">住民税（10%・概算）</th><td>'+fmt(r.rt)+'</td></tr>'+
+    '<tr><th scope="row">税金の合計</th><td>'+fmt(r.it+r.rt)+'</td></tr>'+
+    '<tr><th scope="row">手取りの目安</th><td>'+fmt(r.net)+'</td></tr>'+
+    '<tr><th scope="row">申告書未提出時の源泉徴収（20.42%・確定申告で精算）</th><td>'+fmt(Math.floor(amount*0.2042))+'</td></tr>'+
+    '<tr><th scope="row">実効税率（税金÷退職金）</th><td>'+(amount>0?((r.it+r.rt)/amount*100).toFixed(1)+'%':'—')+'</td></tr>';
+  $('compare').innerHTML='<caption>勤続年数別の比較</caption><tr><th scope="col">勤続年数</th><th scope="col">退職所得控除額</th><th scope="col">税金の合計</th><th scope="col">手取りの目安</th></tr>'+
+    [10,15,20,25,30,35,40].map(y=>{const c=calcAll(amount,y,'ippan');return '<tr><td>'+y+'年'+(y===years&&kind==='ippan'?'（選択中）':'')+'</td><td>'+fmt(c.ded)+'</td><td>'+fmt(c.it+c.rt)+'</td><td>'+fmt(c.net)+'</td></tr>';}).join('');
+  $('interpret').textContent=r.tax===0?'読み方：退職金が退職所得控除額以下のため、所得税・住民税はかかりません。':'読み方：控除額'+fmt(r.ded)+'を超えた分の'+(kind==='yakuin'?'全額':kind==='tanki'?'半分（差額300万円超の部分は全額）':'半分')+'が課税対象です。勤続年数が長いほど控除額が増え、税金が軽くなります。';
+  if(scroll){$('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('net').setAttribute('tabindex','-1');$('net').focus({preventScroll:true});}
+  return true;
+}
+function copyUrl(){
+  if(!calc(false)){$('copyMsg').textContent='入力を直してからコピーしてください。';return;}
+  const q=new URLSearchParams({m:$('amountMan').value,y:$('years').value,k:$('kind').value,s:$('shogai').checked?'1':'0'});
+  const url=location.origin+location.pathname+'?'+q.toString();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>{$('copyMsg').textContent='URLをコピーしました。';},()=>{$('copyMsg').textContent=url;});}
+  else{$('copyMsg').textContent=url;}
+}
+(function init(){
+  const q=new URLSearchParams(location.search);
+  if(q.get('m'))$('amountMan').value=q.get('m');
+  if(q.get('y'))$('years').value=q.get('y');
+  if(['ippan','tanki','yakuin'].includes(q.get('k')))$('kind').value=q.get('k');
+  if(q.get('s')==='1')$('shogai').checked=true;
+  ['amountMan','years','kind','shogai'].forEach(id=>{
+    $(id).addEventListener('input',()=>calc(false));
+    $(id).addEventListener('change',()=>calc(false));
+  });
+  calc(false);
+})();
+</script><noscript><p class="warn">このツールはJavaScriptが必要です。計算式と出典は上の説明をご覧ください。</p></noscript>
+</body></html>
