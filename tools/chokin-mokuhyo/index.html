@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>貯金目標の逆算シミュレーター｜毎月の積立額を自動計算｜家計見直しナビ</title>
+<meta name="description" content="目標金額と期限を入れるだけで、毎月いくら積み立てれば届くかを逆算する無料シミュレーターです。ボーナス時の積立や手取りに対する割合も確認できます。入力内容はブラウザ内だけで処理され、送信・保存はされません。">
+<link rel="canonical" href="https://omni-labo.github.io/kakei-navi/tools/chokin-mokuhyo/">
+<meta property="og:title" content="貯金目標の逆算シミュレーター｜毎月の積立額を自動計算｜家計見直しナビ">
+<meta property="og:description" content="目標金額と期限を入れるだけで、毎月いくら積み立てれば届くかを逆算する無料シミュレーターです。ボーナス時の積立や手取りに対する割合も確認できます。入力内容はブラウザ内だけで処理され、送信・保存はされません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omni-labo.github.io/kakei-navi/tools/chokin-mokuhyo/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F9FC;
+  --paper-deep:#E9EEF4;
+  --ink:#232A33;
+  --ink-soft:#57534A;
+  --ink-faint:#8A8578;
+  --red:#1F4E79;
+  --red-deep:#173C5E;
+  --line:#C9D4E0;
+  --line-dark:#232A33;
+  --card:#FFFFFF;
+  --gold:#A8742A;
+  --green:#4F7D4A;
+  --accent-red:#B0483A;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--red);color:#fff;}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem;}
+
+/* ---------- ヘッダー ---------- */
+.site-head{border-bottom:2px solid var(--line-dark);background:var(--paper);}
+.site-head-in{max-width:46rem;margin:0 auto;padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.logo{font-weight:900;font-size:1.15rem;letter-spacing:.04em;text-decoration:none;color:var(--ink);white-space:nowrap;}
+.logo .accent{color:var(--red);}
+.logo small{display:block;font-weight:500;font-size:.6rem;letter-spacing:.28em;color:var(--ink-faint);margin-top:.1rem;}
+.head-link{font-size:.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;border-bottom:2px solid transparent;}
+.head-link:hover{color:var(--red);border-bottom-color:var(--red);}
+
+/* ---------- ヒーロー ---------- */
+.hero{padding:2.2rem 0 1.2rem;text-align:center;}
+.hero .kicker{font-size:.72rem;letter-spacing:.3em;color:var(--red);font-weight:700;}
+.hero h1{font-weight:900;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.35;letter-spacing:.03em;margin:.7rem 0 .8rem;}
+.hero p{color:var(--ink-soft);font-size:.95rem;max-width:34rem;margin:0 auto;}
+
+/* ---------- 入力カード ---------- */
+.tool-card{
+  background:var(--card);
+  border:1.5px solid var(--line-dark);
+  border-radius:14px;
+  padding:1.6rem 1.4rem;
+  margin:1.6rem 0 1rem;
+  box-shadow:0 4px 0 var(--paper-deep);
+}
+.tool-card h2{font-size:1rem;font-weight:900;margin-bottom:.4rem;}
+.tool-card .lead-note{font-size:.85rem;color:var(--ink-soft);margin-bottom:1.1rem;}
+.fee-row{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.55rem 0;border-bottom:1px dashed var(--line);
+}
+.fee-row:last-of-type{border-bottom:none;}
+.fee-row label{font-weight:700;font-size:.93rem;flex:1;}
+.fee-row label .sub{display:block;font-weight:500;font-size:.76rem;color:var(--ink-faint);}
+.fee-input{display:flex;align-items:center;gap:.35rem;}
+.fee-input input{
+  width:8.5rem;text-align:right;
+  font-family:var(--sans);font-size:1.05rem;color:var(--ink);
+  border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:#fff;
+}
+.fee-input input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red);}
+.fee-input .yen{font-size:.85rem;color:var(--ink-soft);font-weight:600;}
+.btn{
+  font-family:var(--sans);font-weight:700;font-size:1rem;cursor:pointer;
+  background:var(--red);color:#fff;border:none;border-radius:10px;padding:.65rem 1.6rem;
+  transition:background .15s;width:100%;margin-top:1.2rem;
+}
+.btn:hover{background:var(--red-deep);}
+.btn-sub{
+  background:#fff;color:var(--ink-soft);border:1.5px solid var(--line);
+  font-size:.88rem;padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-weight:600;font-family:var(--sans);
+}
+.btn-sub:hover{border-color:var(--red);color:var(--red-deep);}
+.privacy-note{margin-top:1rem;font-size:.8rem;color:var(--ink-faint);background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:.55rem .8rem;}
+
+/* ---------- 結果 ---------- */
+.result-head{display:none;margin:2rem 0 .4rem;}
+.result-head h2{font-size:1.35rem;font-weight:900;letter-spacing:.03em;}
+.total-box{
+  display:none;margin-top:1.2rem;background:var(--card);border:1.5px solid var(--line-dark);
+  border-radius:14px;padding:1.3rem 1.4rem;box-shadow:0 4px 0 var(--paper-deep);
+}
+.total-box .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.35rem 0;flex-wrap:wrap;}
+.total-box .row .k{font-weight:700;font-size:.95rem;}
+.total-box .row .v{font-weight:900;font-size:1.5rem;}
+.total-box .row .v small{font-size:.85rem;font-weight:700;color:var(--ink-soft);}
+.total-box .row.save .v{color:var(--accent-red);}
+.total-box .note{font-size:.82rem;color:var(--ink-faint);margin-top:.5rem;}
+.rank-grid{margin-top:1.2rem;display:flex;flex-direction:column;gap:1rem;}
+.item{
+  background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gray,#8A8578);
+  border-radius:10px;padding:1.1rem 1.2rem;
+}
+.item.rank-1{border-left-color:var(--accent-red);}
+.item.rank-2{border-left-color:var(--gold);}
+.item.rank-3{border-left-color:var(--green);}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:.12rem .6rem;border-radius:999px;background:var(--paper-deep);color:var(--ink-soft);}
+.item h3{font-size:1.08rem;font-weight:900;margin:.45rem 0 .2rem;}
+.item .big{font-weight:700;font-size:1.05rem;}
+.item .big .num{font-size:1.5rem;color:var(--red-deep);font-weight:900;}
+.item .formula{font-size:.86rem;color:var(--ink-soft);margin-top:.15rem;}
+.item .note{font-size:.88rem;color:var(--ink-soft);margin-top:.45rem;}
+.table-wrap{display:none;margin-top:1.6rem;}
+.table-wrap h3{font-size:1.05rem;font-weight:900;margin-bottom:.6rem;}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.9rem;}
+th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:right;}
+th:first-child,td:first-child{text-align:left;}
+thead th{background:var(--paper-deep);font-weight:700;}
+tbody tr:last-child td{border-bottom:none;}
+.bar-cell{min-width:7rem;}
+.bar{height:.55rem;background:var(--paper-deep);border-radius:999px;overflow:hidden;}
+.bar i{display:block;height:100%;background:var(--red);}
+.result-actions{display:none;margin:.8rem 0 0;}
+
+/* ---------- 関連リンク・注意書き・フッター ---------- */
+.related{margin:2.2rem 0 0;}
+.related h2{font-size:1.1rem;font-weight:900;margin-bottom:.6rem;}
+.related ul{list-style:none;}
+.related li{border-bottom:1px solid var(--line);}
+.related a{display:block;padding:.65rem .2rem;text-decoration:none;font-weight:600;font-size:.95rem;}
+.related a:hover{color:var(--red);}
+.related .arr{color:var(--red);margin-left:.4rem;}
+.disclaimer{
+  margin:2.2rem 0;background:var(--paper-deep);border-radius:10px;padding:1.1rem 1.2rem;
+  font-size:.84rem;color:var(--ink-soft);
+}
+.disclaimer h2{font-size:.95rem;color:var(--ink);margin-bottom:.4rem;}
+.disclaimer ul{padding-left:1.2rem;}
+.site-foot{border-top:1px solid var(--line);margin-top:2.6rem;padding:1.4rem 0 2.2rem;text-align:center;font-size:.82rem;color:var(--ink-faint);}
+.site-foot a{color:var(--ink-soft);font-weight:600;text-decoration:none;}
+.site-foot a:hover{color:var(--red);}
+
+@media (max-width:560px){
+  .tool-card{padding:1.3rem 1rem;}
+  .fee-row{flex-direction:column;align-items:flex-start;gap:.3rem;}
+  .fee-input input{width:10rem;}
+  .item{padding:1rem;}
+  .bar-cell{display:none;}
+}
+@media print{
+  .tool-card,.result-actions,.site-head,.hero p{display:none;}
+  body{background:#fff;}
+  .item,.total-box{break-inside:avoid;border:1px solid #ccc;}
+}
+
+.pr-note{font-size:.8rem;color:var(--ink-faint);text-align:center;margin:.6rem 0 0;}
+.select-input select{font-family:var(--sans);font-size:1rem;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:#fff;}
+.err{display:none;color:#B0483A;font-weight:700;font-size:.9rem;margin-top:.8rem;}
+.pack-list{list-style:none;margin-top:.6rem;}
+.pack-list li{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;border-bottom:1px dashed var(--line);font-size:.95rem;}
+.pack-list li:last-child{border-bottom:none;}
+.pack-list input{width:1.15rem;height:1.15rem;margin-top:.3rem;flex:none;}
+.pack-list li.done .nm{color:var(--ink-faint);text-decoration:line-through;}
+.pack-list .qty{margin-left:auto;font-weight:700;white-space:nowrap;font-size:.88rem;}
+.progress-line{display:none;font-weight:700;margin-top:1rem;}
+table.tbl{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:.6rem;}
+table.tbl th,table.tbl td{border-bottom:1px dashed var(--line);padding:.45rem .3rem;text-align:right;}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left;}
+</style>
+</head>
+<body>
+
+<header class="site-head"><div class="site-head-in">
+<a class="logo" href="../../">家計見直し<span class="accent">ナビ</span><small>FREE TOOL</small></a>
+<a class="head-link" href="../../">記事一覧へ</a></div></header>
+<main class="wrap">
+<section class="hero"><p class="kicker">FREE TOOL</p>
+<h1>貯金目標の逆算<br>シミュレーター</h1>
+<p>「いくらを、いつまでに貯めたいか」を入れるだけで、毎月いくら積み立てれば届くかを逆算します。ボーナス時の積立や、手取りに対する割合もあわせて確認できます。</p>
+<p class="pr-note">※このページにはアフィリエイト広告（PR）が含まれます。</p></section>
+
+<section class="tool-card" aria-label="入力フォーム">
+<h2>目標と期限を入力してください</h2>
+<p class="lead-note">旅行・家電の買い替え・引っ越し費用など、使い道が決まっている貯金に向いています。利息や運用益は含めず、単純な割り算で計算します。</p>
+<div class="fee-row"><label for="goal">目標金額<span class="sub">貯めたい総額</span></label>
+<div class="fee-input"><input type="number" id="goal" min="0" step="1000" value="1000000" inputmode="numeric"><span class="yen">円</span></div></div>
+<div class="fee-row"><label for="now">今ある貯金額<span class="sub">この目標に充てられる分</span></label>
+<div class="fee-input"><input type="number" id="now" min="0" step="1000" value="200000" inputmode="numeric"><span class="yen">円</span></div></div>
+<div class="fee-row"><label for="months">期限<span class="sub">何か月後までに貯めるか</span></label>
+<div class="fee-input"><input type="number" id="months" min="1" step="1" value="24" inputmode="numeric"><span class="yen">か月</span></div></div>
+<div class="fee-row"><label for="bonus">ボーナス時の積立（任意）<span class="sub">1回あたり。年2回ある前提で回数を概算します</span></label>
+<div class="fee-input"><input type="number" id="bonus" min="0" step="1000" value="0" inputmode="numeric"><span class="yen">円／回</span></div></div>
+<div class="fee-row"><label for="takehome">手取り月額（任意）<span class="sub">入れると、積立額が手取りの何％かを表示します</span></label>
+<div class="fee-input"><input type="number" id="takehome" min="0" step="1000" value="0" inputmode="numeric"><span class="yen">円／月</span></div></div>
+<button type="button" class="btn" id="calc">毎月の積立額を計算する</button>
+<p class="err" id="err">目標金額と期限（1か月以上）を入力してください。</p>
+<p class="privacy-note">入力した金額は、お使いのブラウザの中だけで計算に使われます。サーバーへの送信や保存は一切行いません。</p>
+</section>
+
+<section aria-live="polite">
+<div class="result-head" id="result-head"><h2>逆算の結果</h2></div>
+<div class="total-box" id="total-box"></div>
+<div class="rank-grid" id="rank-grid"></div>
+<div class="result-actions" id="result-actions" style="display:none">
+<button type="button" class="btn-sub" id="print-btn">この結果を印刷する</button></div>
+</section>
+
+<nav class="related"><h2>貯金の仕組みづくりはこちら</h2><ul>
+<li><a href="../../tsumitate.html">先取り貯金と家計の仕組み化｜給料日に自動で分ける口座分けの考え方<span class="arr">→</span></a></li>
+<li><a href="../koteihi-simulator/">固定費の棚卸しシミュレーター｜年間換算と見直し優先度を自動表示<span class="arr">→</span></a></li>
+<li><a href="../../koteihi.html">固定費見直しチェックリスト｜通信費・保険・サブスク・電気ガスを総点検<span class="arr">→</span></a></li>
+</ul></nav>
+
+<section class="disclaimer"><h2>ご利用にあたって・出典</h2><ul>
+<li>計算方法：残りの必要額（目標金額−今ある貯金額−ボーナス積立の合計）を期限の月数で割り、100円単位に切り上げています。利息・運用益・物価の変動は含みません。</li>
+<li>「先取り貯蓄」（給料日に貯める分を先に分ける考え方）は、金融経済教育推進機構（J-FLEC）などの公的な金融教育でも紹介されている家計管理の基本です。参考：<a href="https://www.j-flec.go.jp/" rel="noopener">金融経済教育推進機構（J-FLEC）</a></li>
+<li>手取りに対する割合に決まった正解はありません。家賃やローン、子育て費用など家庭の事情で無理のない額は変わります。割合は目安としてご覧ください。</li>
+<li>積立額が大きいと感じたら、期限を延ばす・目標額を見直す・固定費を削って原資を作る、の3方向で調整してみてください。</li>
+</ul>
+<p style="margin-top:1rem;font-size:.9rem;">家計の見直しに役立つ商品を探す（PR）：<a href="//af.moshimo.com/af/c/click?a_id=5926950&p_id=170&pc_id=185&pl_id=4064" rel="nofollow">Amazonで家計の見直しに役立つ商品を探す</a></p>
+</section>
+</main>
+<footer class="site-foot"><p><a href="../../">家計見直しナビ</a> の無料ツールです</p>
+<p class="foot-note">本サイトはアフィリエイト広告を利用しています。</p></footer>
+
+<script>
+'use strict';
+
+function yen(n){return Math.round(n).toLocaleString('ja-JP')+'円';}
+function calcChokin(goal,now,months,bonus){
+  var rest=Math.max(0,goal-now);
+  var bonusCount=Math.floor(months/6);
+  var bonusTotal=Math.min(rest,bonus*bonusCount);
+  var monthlyRaw=months>0?Math.max(0,rest-bonusTotal)/months:0;
+  var monthly=Math.ceil(monthlyRaw/100)*100;
+  return {rest:rest,bonusCount:bonusCount,bonusTotal:bonusTotal,monthly:monthly,
+          progress:goal>0?Math.min(100,now/goal*100):0};
+}
+if(typeof window!=='undefined'&&typeof document!=='undefined'&&document.getElementById){
+ document.addEventListener('DOMContentLoaded',function(){
+  function v(id){return Math.max(0,Number(document.getElementById(id).value)||0);}
+  document.getElementById('calc').addEventListener('click',function(){
+    var goal=v('goal'),now=v('now'),months=Math.floor(v('months')),bonus=v('bonus'),take=v('takehome');
+    var err=document.getElementById('err');
+    if(goal<=0||months<1){err.style.display='block';return;}
+    err.style.display='none';
+    var r=calcChokin(goal,now,months,bonus);
+    var slow=calcChokin(goal,now,Math.ceil(months*1.5),bonus);
+    var fast=calcChokin(goal,now,Math.max(1,Math.ceil(months/2)),bonus);
+    var pct=take>0?(r.monthly/take*100):null;
+    var tb=document.getElementById('total-box');
+    tb.innerHTML=
+      '<div class="row"><span class="k">毎月の積立額（目安）</span><span class="v">'+yen(r.monthly)+'<small>／月</small></span></div>'+
+      '<div class="row"><span class="k">あと必要な金額</span><span class="v" style="font-size:1.15rem">'+yen(r.rest)+'</span></div>'+
+      '<div class="row"><span class="k">現在の達成率</span><span class="v" style="font-size:1.15rem">'+r.progress.toFixed(1)+'%</span></div>'+
+      (r.bonusTotal>0?'<div class="row"><span class="k">ボーナス積立の合計（'+r.bonusCount+'回分）</span><span class="v" style="font-size:1.15rem">'+yen(r.bonusTotal)+'</span></div>':'')+
+      (pct!==null?'<div class="row"><span class="k">手取りに対する割合</span><span class="v" style="font-size:1.15rem">'+pct.toFixed(1)+'%</span></div>':'')+
+      '<p class="note">給料日にこの額を先に分けておく「先取り」の形にすると、残りのお金で生活する流れが作れます。</p>';
+    tb.style.display='block';
+    document.getElementById('rank-grid').innerHTML=
+      '<div class="item rank-2"><span class="chip">期限を延ばすと</span><h3>'+Math.ceil(months*1.5)+'か月で貯める場合</h3><p class="big">毎月 <span class="num">'+yen(slow.monthly)+'</span></p><p>無理のない額にしたいときは、まず期限を延ばすのが現実的です。</p></div>'+
+      '<div class="item rank-3"><span class="chip">期限を早めると</span><h3>'+Math.max(1,Math.ceil(months/2))+'か月で貯める場合</h3><p class="big">毎月 <span class="num">'+yen(fast.monthly)+'</span></p><p>早く貯めたい場合は、固定費の見直しで原資を作れるか確認してみてください。</p></div>';
+    document.getElementById('result-head').style.display='block';
+    document.getElementById('result-actions').style.display='block';
+    document.getElementById('result-head').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('print-btn').addEventListener('click',function(){window.print();});
+ });
+}
+
+</script>
+</body>
+</html>
