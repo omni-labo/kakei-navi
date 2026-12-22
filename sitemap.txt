@@ -28,3 +28,6 @@ https://omni-labo.github.io/kakei-navi/lp-gas-sim.html
 https://omni-labo.github.io/kakei-navi/tools/chokin-mokuhyo/
 https://omni-labo.github.io/kakei-navi/hikari-norikae.html
 https://omni-labo.github.io/kakei-navi/iryouhi-hikaku.html
+https://omni-labo.github.io/kakei-navi/kokumin-nenkin-zenno.html
+https://omni-labo.github.io/kakei-navi/jutaku-loan-koujo.html
+https://omni-labo.github.io/kakei-navi/nenshu-no-kabe.html
